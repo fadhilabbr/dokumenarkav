@@ -51,11 +51,11 @@ Setiap solusi subtema **Daily Living** telah dipisahkan menjadi dokumen mandiri 
 
 | ID | Nama Solusi | Tagline | Berkas Mandiri |
 |---|---|---|---|
-| **DL-01** | [**DayaJaga AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_daily_living_dayajaga_ai.md) |  | `plan_daily_living_dayajaga_ai.md` |
-| **DL-02** | [**SewaTilik AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_daily_living_sewatilik_ai.md) |  | `plan_daily_living_sewatilik_ai.md` |
-| **DL-03** | [**KulkasTepat AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_daily_living_kulkastepat_ai.md) |  | `plan_daily_living_kulkastepat_ai.md` |
-| **DL-04** | [**RawatRoda AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_daily_living_rawatroda_ai.md) |  | `plan_daily_living_rawatroda_ai.md` |
-| **DL-05** | [**ArsipRumah AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_daily_living_arsiprumah_ai.md) |  | `plan_daily_living_arsiprumah_ai.md` |
+| **DL-01** | [**DayaJaga AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_daily_living_dayajaga_ai.md) | *"Baca Meteran Token PLN Lewat Foto, Prediksi Habis Daya, dan Deteksi Boros Alat Rumah Sebelum Mati Lampu Tengah Malam."* | `plan_daily_living_dayajaga_ai.md` |
+| **DL-02** | [**SewaTilik AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_daily_living_sewatilik_ai.md) | *"Bedah Klausul Kontrak Kos & Kontrakan Sebelum Tanda Tangan, Kunci Bukti Kondisi Kamar Saat Masuk agar Uang Deposit Aman."* | `plan_daily_living_sewatilik_ai.md` |
+| **DL-03** | [**KulkasTepat AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_daily_living_kulkastepat_ai.md) | *"Foto Isi Kulkas Bahan Lokal Indonesia, Masak yang Hampir Kedaluwarsa Duluan Tanpa Menebak Makanan Basi."* | `plan_daily_living_kulkastepat_ai.md` |
+| **DL-04** | [**RawatRoda AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_daily_living_rawatroda_ai.md) | *"Pantau Jarak Servis Motor dari Foto Spedometer dan Periksa Kewajaran Nota Bengkel Agar Pekerja Jalanan Tidak Terjebak Mogok & Getok Harga."* | `plan_daily_living_rawatroda_ai.md` |
+| **DL-05** | [**ArsipRumah AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_daily_living_arsiprumah_ai.md) | *"Brankas Cerdas Masa Berlaku STNK, Pajak Aset, Garansi Elektronik, dan Administrasi Keluarga Sebelum Denda atau Penghapusan Data."* | `plan_daily_living_arsiprumah_ai.md` |
 
 ---
 

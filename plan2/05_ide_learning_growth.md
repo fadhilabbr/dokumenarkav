@@ -63,11 +63,11 @@ Setiap solusi subtema **Learning & Growth** telah dipisahkan menjadi dokumen man
 
 | ID | Nama Solusi | Tagline | Berkas Mandiri |
 |---|---|---|---|
-| **LG-01** | [**AsesmenKilat AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_learning_growth_asesmenkilat_ai.md) |  | `plan_learning_growth_asesmenkilat_ai.md` |
-| **LG-02** | [**TuturIbu AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_learning_growth_tuturibu_ai.md) |  | `plan_learning_growth_tuturibu_ai.md` |
-| **LG-03** | [**BekalKerja AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_learning_growth_bekalkerja_ai.md) |  | `plan_learning_growth_bekalkerja_ai.md` |
-| **LG-04** | [**NalarRiset AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_learning_growth_nalarriset_ai.md) |  | `plan_learning_growth_nalarriset_ai.md` |
-| **LG-05** | [**BimbingRumah AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_learning_growth_bimbingrumah_ai.md) |  | `plan_learning_growth_bimbingrumah_ai.md` |
+| **LG-01** | [**AsesmenKilat AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_learning_growth_asesmenkilat_ai.md) | *Asisten Diagnostik Awal Literasi & Numerasi Berbasis Suara dan Foto untuk Guru SD–SMP Daerah Tanpa Menggantikan Keputusan Pedagogis.* | `plan_learning_growth_asesmenkilat_ai.md` |
+| **LG-02** | [**TuturIbu AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_learning_growth_tuturibu_ai.md) | *Jembatan Literasi Fungsional Dwibahasa (Bahasa Daerah ke Bahasa Indonesia) Berbasis Kamus Tervalidasi Penutur Asli untuk Anak PAUD dan SD Awal.* | `plan_learning_growth_tuturibu_ai.md` |
+| **LG-03** | [**BekalKerja AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_learning_growth_bekalkerja_ai.md) | *Pelatihan Mikro Berbasis Simulasi Suara 5 Menit dan Kartu Saku K3/Keterampilan Praktis bagi Pekerja Sektor Informal Dewasa.* | `plan_learning_growth_bekalkerja_ai.md` |
+| **LG-04** | [**NalarRiset AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_learning_growth_nalarriset_ai.md) | *Pembimbing Sintesis Literatur Ilmiah & Pengaudit Klaim Berbasis Verifikasi Kutipan Eksak untuk Mencegah Halusinasi Sitasi dan Ketergantungan AI Mahasiswa.* | `plan_learning_growth_nalarriset_ai.md` |
+| **LG-05** | [**BimbingRumah AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_learning_growth_bimbingrumah_ai.md) | *Pendamping Orang Tua Membimbing Anak dengan Kesulitan Membaca Awal di Rumah melalui Latihan Fonetik Ramah Anak, Skrip Kesabaran Orang Tua, dan Log Observasi Rujukan Guru/Psikolog.* | `plan_learning_growth_bimbingrumah_ai.md` |
 
 ---
 

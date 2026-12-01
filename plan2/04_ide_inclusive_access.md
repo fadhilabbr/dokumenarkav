@@ -49,11 +49,11 @@ Setiap solusi subtema **Inclusive Access** telah dipisahkan menjadi dokumen mand
 
 | ID | Nama Solusi | Tagline | Berkas Mandiri |
 |---|---|---|---|
-| **IA-01** | [**RagamBaca AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_inclusive_access_ragambaca_ai.md) |  | `plan_inclusive_access_ragambaca_ai.md` |
-| **IA-02** | [**JalurSetara AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_inclusive_access_jalursetara_ai.md) |  | `plan_inclusive_access_jalursetara_ai.md` |
-| **IA-03** | [**LindungMigran AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_inclusive_access_lindungmigran_ai.md) |  | `plan_inclusive_access_lindungmigran_ai.md` |
-| **IA-04** | [**KaryaAkses AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_inclusive_access_karyaakses_ai.md) |  | `plan_inclusive_access_karyaakses_ai.md` |
-| **IA-05** | [**Pijar3T AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_inclusive_access_pijar3t_ai.md) |  | `plan_inclusive_access_pijar3t_ai.md` |
+| **IA-01** | [**RagamBaca AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_inclusive_access_ragambaca_ai.md) | *Kopilot Adaptasi Instruksi Kerja Easy-Read & Dukungan Regulasi Sensori bagi Pekerja Disabilitas Kognitif, Disleksia, dan Autisme* | `plan_inclusive_access_ragambaca_ai.md` |
+| **IA-02** | [**JalurSetara AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_inclusive_access_jalursetara_ai.md) | *Navigator Rute Bebas-Hambatan Terverifikasi Komunitas untuk Pengguna Kursi Roda & Mobilitas Terbatas di Transportasi Publik Indonesia* | `plan_inclusive_access_jalursetara_ai.md` |
+| **IA-03** | [**LindungMigran AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_inclusive_access_lindungmigran_ai.md) | *Auditor Klausul Kontrak Kerja Lintas Bahasa & Kopilot Eskalasi Hak bagi Calon Pekerja Migran Indonesia dan Pekerja Rumah Tangga Rentan* | `plan_inclusive_access_lindungmigran_ai.md` |
+| **IA-04** | [**KaryaAkses AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_inclusive_access_karyaakses_ai.md) | *Studio Toko Daring Aksesibel Berbasis Kontrol Adaptif & Kopilot Pemenuhan Pesanan untuk Perajin dan Kreator Penyandang Disabilitas* | `plan_inclusive_access_karyaakses_ai.md` |
+| **IA-05** | [**Pijar3T AI**](file:///d:/projects_vsssl/ARKAVIDIA/plan2/plan_inclusive_access_pijar3t_ai.md) | *Kios Balai Desa Luring-Utama & Jembatan SMS 2G untuk Akses Hak Layanan Publik, Beasiswa Inklusif, dan Pengaduan Warga Daerah 3T* | `plan_inclusive_access_pijar3t_ai.md` |
 
 ---
 
