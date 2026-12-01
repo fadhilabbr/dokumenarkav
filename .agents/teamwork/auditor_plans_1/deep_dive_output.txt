@@ -1,0 +1,181 @@
+﻿
+
+================================================================================
+INSPECTING: plan_community_impact_pasarlokal_iter1.md
+================================================================================
+--- 1. Check for judge scores / ranks ---
+
+--- 2. Sensory / Camera / Sensor physics claims ---
+Line 24: 9. [Analisis Mode Kegagalan, Ambang Penolakan Citra (Reject-by-Default), & Safety Behavior](#9-analisis-mode-kegagalan-ambang-penolakan-citra-reject-by-default--safety-behavior)
+Line 95: - **Computer Vision Perishable Produce Grading:** Inspeksi cepat kematangan dan deteksi awal bintik busuk cabai/sayur dari kamera ponsel beresolusi rendah, mengklasifikasikan komoditas menjadi Grade A, B, atau C secara objektif untuk mematahkan klaim sepihak tengkulak.
+Line 97: - **Hyperlocal Spoilage Clearance & Repurposing Advisor:** Sistem rekomendasi tindakan mitigasi susut cerdas sebelum komoditas membusuk total—mengarahkan penjualan obral kilat (*flash clearance bundle*) dengan diskon terukur atau pengalihan ke pedagang bumbu giling dan warung makan terdekat.
+Line 125: - **Kutipan Hipotesis:** *"Tengkulak datang bawa timbangan sendiri terus bilang cabai saya banyak yang jelek, dipotong 30%. Saya gak bisa bantah karena gak punya bukti grading. Kalau ada foto dari HP yang bisa buktiin cabai saya 80% Grade A super, posisi tawar petani bisa tegak."* `[HIPOTESIS]`
+Line 134: | **Fase 2: Sortir & Penilaian Mutu (05.00 - 06.30 WIB)** | Pedagang menyortir cabai secara manual dengan tangan; sering terlewat cabai yang mulai berjamur di dasar keranjang, menulari cabai sehat lainnya. | Pedagang memotret keranjang cabai lapak. CV Edge mendeteksi bintik busuk, mengukur rasio kematangan, dan mengelompokkan Grade A (80%), B (15%), C (5%). | Deteksi dini pembusukan silang (*cross-contamination*); segregasi komoditas bermutu tinggi dari komoditas rentan rusak. |
+Line 189: 2. **Bukan Sensor IoT Berbiaya Tinggi:** Kami tidak mewajibkan pemasangan sensor suhu, gas etilen, atau kelembapan di keranjang pedagang yang berbiaya jutaan rupiah dan pasti rusak/hilang di lingkungan pasar becek. Seluruh deteksi dilakukan murni memanfaatkan sensor optik kamera ponsel yang telah dimiliki pedagang.
+Line 263:         description="Skor kalibrasi keyakinan model terhadap deteksi cacat"
+Line 277:     ] = Field(description="Komoditas pangan yang terdeteksi pada citra")
+Line 303:         description="Daftar bounding box cacat yang teridentifikasi"
+Line 497: 3. **Penyimpanan Pesan Tertunda (Outbox Sync):** Jika foto komoditas diambil saat koneksi putus total, citra disimpan dalam antrean antarmuka lokal dan secara otomatis dikirimkan begitu sinyal seluler kembali terdeteksi tanpa perlu pengulangan dari pedagang.
+Line 605: - **Menit 2.16 – 3.30 (Hero Demo 2: Computer Vision Spoilage Grading):** Tim mengarahkan kamera ke keranjang cabai di meja. Sistem menampilkan visualisasi bounding box bintik busuk antraknosa, menghitung Grade A (80%) dan Grade B (20%), serta memicu rekomendasi diskon obral cepat non-LLM.
+Line 623: ## 9. Analisis Mode Kegagalan, Ambang Penolakan Citra (Reject-by-Default), & Safety Behavior
+Line 648:                                   "Foto Terlalu Buram"     │ Deteksi Tingkat Oklusi    │
+Line 664: | **Pencahayaan Remang di Bawah Terpal** | Lampu lapak darurat 5 Watt atau warna terpal kuning mendistorsi spektrum warna cabai | Model salah mendeteksi warna merah cabai matang menjadi cabai hijau atau hitam busuk | Luminansi $< 35\text{ lux}$ memicu penolakan: *"Pencahayaan lapak terlalu gelap. Mohon nyalakan lampu senter ponsel atau geser ke cahaya terang."* | Penggunaan lampu senter (*torch light*) otomatis bawaan aplikasi ponsel. |
+Line 679: | **Mitigasi Susut Pangan (Food Loss)** | Nol (hanya memantau indeks harga makro). | Sentralisasi gudang pendingin (mematikan pedagang pasar). | Pasrah; susut dibebankan pemotongannya ke petani & pedagang. | **Computer Vision grading + Algoritma obral kilat mitigasi pembusukan lapak.** |
+
+--- 3. On-device vs Cloud data flow ---
+Line 422: - **Data Sensitif Finansial:** PasarLokal AI **TIDAK PERNAH** meminta nomor rekening bank, PIN perbankan, nomor NIK KTP, atau catatan pembukuan rahasia pedagang.
+Line 429: │ TAHAP 1: AKUISISI & STRIPPING METADATA ON-DEVICE                                       │
+Line 433: │ - Pemeriksaan Blur OpenCV WebAssembly lokal; jika blur, data tidak dikirim ke cloud.   │
+Line 481: | **1. Akuisisi Suara & VAD** | Audio 3-5 detik | Web Audio API / VAD lokal | 100 | 140 | `[ASUMSI]` |
+Line 494: Atap seng tebal di los pasar tradisional sering kali melemahkan sinyal radio seluler. PasarLokal AI menerapkan strategi ketahanan 3 lapis:
+Line 614: | **Jam 00.00 – 04.00** | *Fondasi Skema & Data Seed* | • Setup FastAPI, Next.js PWA scaffold, dan Pydantic v2 schemas.<br>• Ingest seed data harga resmi PIHPS BI Jawa Barat ke SQLite lokal. | Pengujian unit test validasi Pydantic: 100% request invalid tertolak otomatis. |
+
+--- 4. 24h Hackathon Scope Separation ---
+Line 564: Sesuai kepatuhan mutlak pada `AGENT.md Seksi 9`, kami memisahkan secara jujur dan tegas cakupan sistem yang beroperasi live di panggung final ITB dari komponen tiruan:
+Line 572: │ 1. LIVE DEMO (Hero Feature)        │ • Pengambilan foto langsung wadah cabai rawit & bawang        │
+Line 573: │    (Berjalan Nyata di Panggung)    │   menggunakan kamera gawai juri / tim live.                   │
+Line 581: │ 2. SIMULASI (Mock Sandbox)         │ • Emulator WhatsApp Webhook lokal (menghindari penundaan      │
+Line 586: │ 3. CACHED (Golden Offline Fallback)│ • Respons JSON terverifikasi dan berkas audio lokal MP3       │
+Line 590: │ 4. ROADMAP (Pasca-Hackathon)       │ • Integrasi sensor IoT BLE suhu-kelembapan truk pengangkut.   │
+Line 602: ### 8.3 Skrip Demo Panggung Juri (5 Menit Terukur)
+Line 604: - **Menit 1.01 – 2.15 (Hero Demo 1: Voice Micro-Pricing Live):** Juri diminta menekan ikon mikrofon dan berbicara dalam dialek daerah: *"Cengek beureum di Caringin sabaraha sakilo?"* Sistem memutar suara neural santun memaparkan rentang harga grosir dan rekomendasi harga lapak pagi ini.
+Line 605: - **Menit 2.16 – 3.30 (Hero Demo 2: Computer Vision Spoilage Grading):** Tim mengarahkan kamera ke keranjang cabai di meja. Sistem menampilkan visualisasi bounding box bintik busuk antraknosa, menghitung Grade A (80%) dan Grade B (20%), serta memicu rekomendasi diskon obral cepat non-LLM.
+Line 612: | Blok Waktu | Fase Rekayasa | Target Komponen Selesai & Teruji | Pengujian Mandiri & Validasi |
+Line 613: |---|---|---|---|
+Line 614: | **Jam 00.00 – 04.00** | *Fondasi Skema & Data Seed* | • Setup FastAPI, Next.js PWA scaffold, dan Pydantic v2 schemas.<br>• Ingest seed data harga resmi PIHPS BI Jawa Barat ke SQLite lokal. | Pengujian unit test validasi Pydantic: 100% request invalid tertolak otomatis. |
+Line 615: | **Jam 04.00 – 08.00** | *Pipeline Computer Vision & VLM* | • Integrasi OpenCV WebAssembly (Laplacian filter & Luminance check).<br>• Pipa ekstraksi bounding box cacat busuk via Gemini 1.5 Flash Vision. | Kalibrasi ambang batas reject: uji 15 sampel foto cabai terang vs buram vs gelap. |
+Line 616: | **Jam 08.00 – 12.00** | *Voice Engine & Slotted TTS* | • Integrasi OpenAI Whisper-1 dengan conditioning prompt leksikon pasar.<br>• Integrasi Microsoft Edge-TTS dengan slotted response template. | Uji latensi end-to-end suara: memastikan respon tiba dalam < 1.800 ms. |
+Line 617: | **Jam 12.00 – 16.00** | *Mesin Deterministik Non-LLM* | • Implementasi `DeterministicMarketPricingEngine` & formula marjin 15%.<br>• Integrasi logika time-decay clearance jam 11.00 siang. | Uji batas ekstrem harga (zero division guard, negative wholesale guard). |
+Line 618: | **Jam 16.00 – 20.00** | *PWA Frontend & Offline Cache* | • Pembangunan UI responsif layar sentuh minim tombol (Voice-First UI).<br>• Konfigurasi Service Worker, Web Audio API, dan Golden Offline Cache. | Simulasi mode pesawat (Wi-Fi off): sistem wajib tetap menyajikan snapshot harga. |
+Line 619: | **Jam 20.00 – 24.00** | *Dry-Run Panggung & Final Polish* | • Geladi bersih presentasi 5 menit terukur bersama dewan mentor.<br>• Penyiapan cadangan kabel HDMI, hot-spot seluler privat, dan repositori final. | Simulasi interupsi panggung dan uji respon terhadap pertanyaan kritis juri. |
+
+
+================================================================================
+INSPECTING: plan_health_wellbeing_pandugula_iter1.md
+================================================================================
+--- 1. Check for judge scores / ranks ---
+Line 39:    - Menurut *International Diabetes Federation* (IDF), Indonesia menduduki **peringkat ke-5 dunia** dengan jumlah penderita diabetes dewasa sebanyak **19,5 juta jiwa pada tahun 2021**, dan diproyeksikan melonjak drastis hingga **28,6 juta jiwa pada tahun 2045** jika tidak dilakukan intervensi pola konsumsi harian `[TERVERIFIKASI: IDF Diabetes Atlas 10th Edition, 2021]`.
+
+--- 2. Sensory / Camera / Sensor physics claims ---
+Line 24: 9. [Analisis Mode Kegagalan, Ambang Penolakan Citra (Reject-by-Default), & Safety Behavior](#9-analisis-mode-kegagalan-ambang-penolakan-citra-reject-by-default--safety-behavior)
+Line 37:    - Terdapat **jurang kasus yang belum terdiagnosis (*undiagnosed diabetes gap*) sebesar 9,5% poin persentase**. Artinya, secara statistik, sekitar **81,2% penyandang diabetes di Indonesia tidak menyadari bahwa tubuhnya telah mengalami resistensi insulin atau gangguan toleransi glukosa** `[TERVERIFIKASI: Analisis komparatif data SKI 2023 Kemenkes]`.
+Line 291:         description="Keterangan jika citra ditolak oleh sistem sebelum analisis lanjutan"
+Line 446: Di mana transmisi jaringan dihitung dengan ukuran citra terkompresi $S = 140\text{ KB}$, lebar pita rata-rata seluler 4G $B = 6.000\text{ kbps}$, dan waktu bolak-balik $\text{RTT} = 70\text{ ms}$:
+Line 585: ## 9. Analisis Mode Kegagalan, Ambang Penolakan Citra (Reject-by-Default), & Safety Behavior
+Line 611:                "Foto Terlalu Buram"        │ Deteksi Pantulan Silau    │
+
+--- 3. On-device vs Cloud data flow ---
+Line 403: │ TAHAP 1: AKUISISI & SANITASI PRIVASI ON-DEVICE                                         │
+
+--- 4. 24h Hackathon Scope Separation ---
+Line 528: Sesuai kepatuhan mutlak pada `AGENT.md Seksi 9`, kami memisahkan secara jujur apa yang benar-benar berjalan *live* di panggung kompetisi ITB dari komponen tiruan:
+Line 536: │ 1. LIVE DEMO (Hero Feature)        │ • Pengambilan foto piring uji warteg nyata di meja juri       │
+Line 538: │                                    │ • Eksekusi filter tolak blur OpenCV sisi klien secara live.   │
+Line 541: │                                    │ • Fitur "Tukar Pintar Rp 0": Menekan tombol simulasi tukar,   │
+Line 544: │ 2. SIMULASI (Mock Sandbox)         │ • Data grafik Continuous Glucose Monitor (CGM) Dexcom 180 mnt │
+Line 549: │ 3. CACHED (Golden Offline Fallback)│ • Respons JSON terverifikasi dan aset visual lokal tersimpan  │
+Line 551: │                                    │   aula ITB mengalami kegagalan total saat presentasi live.    │
+Line 553: │ 4. ROADMAP (Pasca-Hackathon)       │ • Uji klinis kohort intervensi 12 minggu bersama PERKENI.     │
+Line 565: ### 8.3 Skrip Demo Panggung Juri (5 Menit Terukur)
+Line 567: - **Menit 1.01 – 2.15 (Hero Demo 1: Warteg Plate Scanning Live):** Kamera ponsel diarahkan ke piring uji nyata. Sistem memproses citra dan dalam 1,6 detik memunculkan gauge visual berwarna **Merah Menyala (Beban Glikemik 89,8)**, membongkar bahwa sekali makan siang telah melampaui batas aman harian.
+Line 568: - **Menit 2.16 – 3.15 (Hero Demo 2: Intervensi "Tukar Pintar Rp 0"):** Presenter menekan tombol *"Tukar Es Teh Manis $\rightarrow$ Tawar"* dan *"1/2 Porsi Nasi $\rightarrow$ Sayur Kangkung"*. Jarum gauge seketika bergeser ke **Zona Hijau Aman (GL 34,2)** tanpa penambahan biaya sepeser pun.
+Line 574: | Blok Waktu | Fase Rekayasa | Target Komponen Selesai & Teruji | Pengujian Mandiri & Validasi |
+Line 575: |---|---|---|---|
+Line 576: | **Jam 00.00 – 04.00** | *Fondasi Skema & Database Gizi* | • Setup FastAPI, Next.js PWA scaffold, Pydantic v2 schemas.<br>• Ekstraksi dan ingest data resmi TKPI Kemenkes 2020 ke SQLite. | Pengujian unit test validasi Pydantic: verifikasi nilai karbohidrat 100% konsisten. |
+Line 577: | **Jam 04.00 – 08.00** | *Pipa Computer Vision & Reject Filter* | • Integrasi OpenCV WebAssembly (Laplacian filter & Glare check).<br>• Integrasi Gemini 1.5 Flash Vision untuk segmentasi makanan warteg. | Uji kalibrasi ambang reject: evaluasi 12 foto piring warteg (fokus, buram, gelap). |
+Line 578: | **Jam 08.00 – 12.00** | *Mesin Deterministik Non-LLM* | • Implementasi `DeterministicGlycemicEngine` & formula GL TKPI.<br>• Integrasi logika batasan klinis PERKENI 2021 (Hijau/Kuning/Merah). | Uji matematis ekstrem: piring kosong, piring porsi raksasa, zero division guard. |
+Line 579: | **Jam 12.00 – 16.00** | *Saran Substitusi Rp 0 & Food Sequencing* | • Rekayasa prompt gpt-4o-mini dengan batasan ketat non-dokter.<br>• Implementasi algoritma simulasi pertukaran lauk/minuman bebas biaya. | Uji guardrail medis: memastikan kata kunci insulin/obat memicu penolakan kaku. |
+Line 580: | **Jam 16.00 – 20.00** | *Frontend Gauge & Offline Cache* | • Pembangunan UI responsif dengan Gauge Beban Glikemik interaktif.<br>• Konfigurasi Service Worker PWA dan Golden Offline Fallback JSON. | Simulasi mode offline (Wi-Fi mati): sistem wajib tetap menyajikan kalkulasi manual. |
+Line 581: | **Jam 20.00 – 24.00** | *Dry-Run Panggung & Final Polish* | • Geladi bersih presentasi 5 menit terukur bersama dewan mentor.<br>• Penyiapan piring uji warteg fisik nyata dan cadangan koneksi seluler. | Simulasi interupsi panggung dan uji kesiapan jawaban kritis rubrik ITB. |
+
+
+================================================================================
+INSPECTING: plan_learning_growth_terampilvokasi_iter1.md
+================================================================================
+--- 1. Check for judge scores / ranks ---
+
+--- 2. Sensory / Camera / Sensor physics claims ---
+Line 23: 9. [Analisis Mode Kegagalan, Ambang Penolakan Citra (Reject-by-Default), & Safety Behavior](#9-analisis-mode-kegagalan-ambang-penolakan-citra-reject-by-default--safety-behavior)
+Line 168: 3. **Umpan Balik Pedagogis Konstruktif (*Constructive Agency*):** Apabila sistem mendeteksi ketidaksesuaian prosedur (misalnya: kacamata pelindung dilepas pada detik ke-32), sistem tidak memberikan penalti permanen, melainkan menyajikan catatan koreksi spesifik agar siswa dapat berlatih kembali dan mengunggah video perbaikan.
+Line 272:         max_length=250, description="Deskripsi cacat visual yang terdeteksi"
+Line 564: - **Menit 01.00 – 02.30 (Live Video Rubric Ingest):** Mengunggah video rekaman praktik siswa pengelasan plat baja. Dewan juri menyaksikan ekstraksi 15 frame secara langsung, deteksi kelengkapan APD dengan bounding box, dan terbitnya draf rubrik Pydantic dalam 6 detik.
+Line 571: ## 9. Analisis Mode Kegagalan, Ambang Penolakan Citra (Reject-by-Default), & Safety Behavior
+Line 618: | **Silau Busur Api Las (*Arc Flash Flare*) Ekstrem** | Cahaya putih busur menutupi sambungan logam sehingga VLM tidak dapat mengevaluasi rigi las. | **Reject-by-Default:** Sistem mendeteksi saturasi piksel putih $>85\%$ pada area kerja dan menolak memprediksi rigi las. | Sistem meminta siswa mengunggah 1 foto jarak dekat (*macro photo*) hasil sambungan setelah terak dibersihkan dengan palu terak. |
+Line 619: | **Kamera Smartphone Murah / Lensa Berdebu Oli** | Gambar buram sehingga AI salah mendeteksi penggunaan sarung tangan kulit hitam. | Sistem menghitung *Laplacian blur variance*. Jika nilai di bawah $80,0$, proses inferensi ditangguhkan. | Muncul panduan grafis meminta siswa membersihkan lensa kamera dan mengulang perekaman dari sudut pencahayaan yang cukup. |
+Line 652: - [x] **Butir 11: Analisis Diferensiasi Tanpa Merendahkan:** Membandingkan keunggulan sistem terhadap alternatif eksisting (CV teks biasa, job board umum, sensor IoT) secara teknis dan proporsional.
+
+--- 3. On-device vs Cloud data flow ---
+Line 77: 2. **Karakteristik Sisi Permintaan UMKM Manufaktur Lokal:** Lebih dari 85% serapan tenaga kerja teknis praktis di daerah non-metropolitan berada pada sektor UMKM: bengkel bubut mandiri, bengkel servis sepeda motor dan mobil, kontraktor fabrikasi kanopi dan baja ringan, serta bengkel permesinan lokal. Pemilik bengkel tidak pernah memasang lowongan di platform digital formal karena biaya pemasangan loker yang mahal (berkisar Rp 300.000 hingga Rp 1.500.000 per penayangan) dan proses administratif yang berbelit. Akibatnya, rekrutmen berlangsung secara getok tular (*informal word-of-mouth*), menutup peluang siswa berprestasi yang tidak memiliki relasi keluarga (*nepotisme/orang dalam*) `[HIPOTESIS]`.
+Line 78: 3. **Abstraksi Kertas Sertifikat Kompetensi (LSP & UKK):** Pelaksanaan Uji Kompetensi Keahlian (UKK) dan sertifikasi Badan Nasional Sertifikasi Profesi (BNSP) melalui Lembaga Sertifikasi Profesi Pihak Pertama (LSP P-1) di sekolah hanya menghasilkan selembar kertas sertifikat berformat kode unit Standar Kompetensi Kerja Nasional Indonesia (SKKNI). Pemilik UMKM bengkel lokal jarang memahami arti kode unit birokrasi tersebut. Mereka membutuhkan bukti visual berdurasi 30 detik: *"Apakah anak ini memakai alat pelindung diri lengkap? Bagaimana kestabilan gerak tangannya saat menyalakan busur las? Bagaimana kerapian rigi-rigi sambungannya?"* `[HIPOTESIS]`.
+Line 210: |    └── Local Face Blur Module: Deteksi wajah on-device (opsional pelindungan privasi siswa)          |
+Line 391: | TAHAP 1: INPUT LOKAL PADA GAWAI SISWA (ON-DEVICE CLIENT BROWSER)                                     |
+Line 450: - **Bilik Bengkel Berdinding Seng (Sinyal Lemah):** Di banyak bengkel SMK berkonstruksi atap seng gelombang tebal, sinyal seluler mengalami atenuasi hingga $-115\text{ dBm}$. Sistem mengimplementasikan **PWA Background Sync**: perekaman video dan sampling 15 frame dilakukan 100% luring (*offline-first*). Payload disimpan di IndexedDB lokal gawai siswa, dan sinkronisasi transmisi otomatis berjalan ketika siswa melangkah keluar bilik ke area terbuka sekolah yang memiliki sinyal stabil.
+Line 551: | - Salinan lokal model Edge-TTS bahasa Indonesia   | - Ekspansi ke jurusan Tata Boga & Kelistrikan    |
+
+--- 4. 24h Hackathon Scope Separation ---
+Line 537: |                           MATRIKS PEMBAGIAN CAKUPAN 4 KUADRAN (24-JAM MVP)                           |
+Line 539: | KUADRAN 1: LIVE DEMO (PANGGUNG JURI ITB)          | KUADRAN 2: SIMULASI (MOCK SANDBOX)               |
+Line 540: | - Pengunggahan 1 video kerja las SMAW (60 d) live | - Basis data 35 bengkel fabrikasi lokal kawasan  |
+Line 541: | - Ekstraksi 15 frame & inferensi live Gemini Flash|   Bandung Raya & Cimahi (koordinat sintetis)     |
+Line 542: | - Deteksi visual APD (kedok las, sarung tangan)   | - Simulasi trigger pesan WhatsApp ke pemilik     |
+Line 543: | - Dashboard peninjau guru (verifikasi rubrik live)|   bengkel via Webhook UI internal                |
+Line 544: | - Pembubuhan segel digital kriptografis HMAC-SHA  | - Pengujian komparasi profil CV teks vs Passbook |
+Line 546: | KUADRAN 3: CACHED (GOLDEN OFFLINE FALLBACK)       | KUADRAN 4: ROADMAP PASCA-HACKATHON               |
+Line 547: | - 3 set rekaman video praktikum terverifikasi     | - Integrasi Single Sign-On (SSO) Dapodik         |
+Line 548: |   dengan hasil ekstraksi JSON yang di-cache lokal |   Kemendikbudristek & Rapor Vokasi Nasional      |
+Line 549: | - Berfungsi otomatis bila koneksi internet panggung| - Rancang bangun sensor IoT accelerometer nirkabel|
+Line 550: |   mengalami gangguan atau pemutusan total         |   tahan panas pada gagang stang las              |
+Line 551: | - Salinan lokal model Edge-TTS bahasa Indonesia   | - Ekspansi ke jurusan Tata Boga & Kelistrikan    |
+Line 562: ### 8.3 Skrip Demo Panggung Juri (5 Menit Terukur)
+Line 564: - **Menit 01.00 – 02.30 (Live Video Rubric Ingest):** Mengunggah video rekaman praktik siswa pengelasan plat baja. Dewan juri menyaksikan ekstraksi 15 frame secara langsung, deteksi kelengkapan APD dengan bounding box, dan terbitnya draf rubrik Pydantic dalam 6 detik.
+
+
+================================================================================
+INSPECTING: plan_inclusive_access_suarawarga_iter1.md
+================================================================================
+--- 1. Check for judge scores / ranks ---
+
+--- 2. Sensory / Camera / Sensor physics claims ---
+Line 23: 9. [Analisis Mode Kegagalan, Ambang Penolakan Citra (Reject-by-Default), & Safety Behavior](#9-analisis-mode-kegagalan-ambang-penolakan-citra-reject-by-default--safety-behavior)
+Line 76: 1. **Asumsi Melek Huruf Digital yang Diskriminatif:** Aplikasi pelayanan publik pemerintah berasumsi bahwa pengguna dapat membaca instruksi teks padat di layar ponsel berukuran kecil, melakukan swafoto biometrik rumit, dan memahami alur verifikasi email/SMS. Ini menciptakan segregasi digital (*digital exclusion*) bagi 16,57% lansia buta huruf `[TERVERIFIKASI: BPS, 2023]`.
+Line 573: | **Jam 06.00 – 12.00** | Client-Side Canvas Masking & OCR | Deteksi template F-1.01 Kemendagri & penyensoran kotak NIK/KK via Canvas 2D | Validasi inspeksi browser console bahwa citra tanpa sensor tidak pernah dikirim |
+Line 593: ## 9. Analisis Mode Kegagalan, Ambang Penolakan Citra (Reject-by-Default), & Safety Behavior
+
+--- 3. On-device vs Cloud data flow ---
+Line 169: 1. **Penghapusan Total Pembatas Membaca (*Zero Reading Barrier*):** Warga tidak pernah diwajibkan membaca teks atau mengetik pada keyboard layar sentuh. Seluruh instruksi, klarifikasi, dan umpan balik dialirkan melalui modalitas suara lisan dialek lokal (*speech-in, speech-out*).
+Line 180: | - Model Speech-to-Text multibahasa| - Masking Canvas 2D on-device    | - Penyelarasan template resmi |
+Line 382: Pelanggaran terhadap kerahasiaan data pribadi spesifik ini diancam sanksi administratif dan pidana denda hingga miliaran rupiah. Oleh karena itu, SuaraWarga AI mengadopsi prinsip arsitektur **Zero-Cloud-Storage of Specific Personal Data**.
+Line 391: | TAHAP 1: INPUT SENSOR PADA GAWAI WARGA (ON-DEVICE CLIENT HARDWARE)                                   |
+Line 397: | └── Redaksi Suara Lokal: Deretan angka 16 digit lisan diubah menjadi token [NOMOR_TEREDAKSI].        |
+Line 437: | **4. Masking & Regex Redaksi** | Penyensoran regex angka NIK/KK lokal & penyusunan konteks prompt | 15 ms | 25 ms | Eksekusi string manipulation murni di in-memory server |
+Line 556: | - Buffer Whisper model lokal FP16                 | - Pengadaan fisik hardware Kios Kapsul Balai Desa|
+Line 572: | **Jam 00.00 – 06.00** | Ingestion Suara & Web Audio API | Pipeline audio streaming PCM 16 kHz & Whisper transkripsi dialek Jawa/Sunda aktif | Fallback ke rekaman audio WAV lokal bila WebSocket WebRTC lambat |
+Line 589:   *Jawaban:* "Di sisi klien, kami menerapkan filter regex akustik yang mendeteksi deretan angka lisan 16 digit dan langsung menggantinya dengan token [NOMOR_TEREDAKSI] sebelum teks dikirim ke modul nalar LLM. Selain itu, sesi memori bersifat fana dengan TTL 60 detik pada Redis server lokal."
+Line 658: | **Pelindungan Privasi Data (UU PDP)**| Fatal: Dokumen asli & fotokopi tercecer tanpa kontrol | Terpusat di server pemerintah | Buruk: Rekaman suara & teks dikirim mentah ke cloud asing | **Zero Cloud Storage: On-Device Canvas Redaction NIK/KK** |
+Line 671: - [x] **Butir 7: Penelusuran Aliran Data Riil (UU PDP No. 27/2022):** Membuktikan protokol redaksi lokal on-device pada canvas peramban (penyensoran kotak NIK/KK sebelum transmisi), regex suara lokal, dan kebijakan Zero Cloud Storage (TTL fana 60 detik).
+
+--- 4. 24h Hackathon Scope Separation ---
+Line 541: |                           MATRIKS PEMBAGIAN CAKUPAN 4 KUADRAN (24-JAM MVP)                           |
+Line 543: | KUADRAN 1: LIVE DEMO (PANGGUNG JURI ITB)          | KUADRAN 2: SIMULASI (MOCK SANDBOX)               |
+Line 544: | - Dialog suara dua arah live dalam Basa Jawa      | - Mock WhatsApp Voice Note Bot: Mensimulasikan   |
+Line 545: |   dan Basa Sunda via mikrofon laptop/ponsel       |   interaksi suara melalui UI tiruan WhatsApp Web |
+Line 546: | - Pemanduan visual live selembar formulir fisik   |   karena verifikasi Meta API butuh 14 hari kerja |
+Line 547: |   F-1.01 Kemendagri di bawah sorotan kamera       | - Simulator basis data penduduk kelurahan        |
+Line 548: | - Pembuktian Client-Side Canvas Redaction (area   |   berisi 50 profil data kependudukan sintetis    |
+Line 549: |   NIK terisi kotak hitam solid sebelum transmisi) |                                                  |
+Line 551: | KUADRAN 3: CACHED (GOLDEN OFFLINE FALLBACK)       | KUADRAN 4: ROADMAP PASCA-HACKATHON               |
+Line 552: | - Berkas audio sintesis pra-rekam Basa Jawa/Sunda | - Integrasi resmi ke Sistem Informasi            |
+Line 553: |   untuk 10 pertanyaan birokrasi paling sering     |   Administrasi Kependudukan (SIAK) Ditjen Dukcapil|
+Line 554: | - Salinan lokal gambar template formulir F-1.01   | - Perluasan korpus suara ke 20+ bahasa daerah    |
+Line 555: |   apabila jaringan internet panggung ITB putus    |   luar Jawa (Madura, Batak, Bugis, Banjar)       |
+Line 556: | - Buffer Whisper model lokal FP16                 | - Pengadaan fisik hardware Kios Kapsul Balai Desa|
+Line 570: | Blok Waktu Sprint | Fokus Modul Rekayasa | Target Luaran Terukur | Mitigasi Risiko Khusus |
+Line 571: |---|---|---|---|
+Line 572: | **Jam 00.00 – 06.00** | Ingestion Suara & Web Audio API | Pipeline audio streaming PCM 16 kHz & Whisper transkripsi dialek Jawa/Sunda aktif | Fallback ke rekaman audio WAV lokal bila WebSocket WebRTC lambat |
+Line 573: | **Jam 06.00 – 12.00** | Client-Side Canvas Masking & OCR | Deteksi template F-1.01 Kemendagri & penyensoran kotak NIK/KK via Canvas 2D | Validasi inspeksi browser console bahwa citra tanpa sensor tidak pernah dikirim |
+Line 574: | **Jam 12.00 – 18.00** | LLM Dialect Reasoning & Edge-TTS | Integrasi Gemini 1.5 Flash dengan naskah santun & prosodi SSML Basa Jawa/Sunda | Uji coba latensi respons streaming audio di bawah 2 detik |
+Line 575: | **Jam 18.00 – 21.00** | Antarmuka Aksesibilitas WCAG AAA | Desain UI tombol tunggal besar, rasio kontras 11,8:1, & Voice Checklist lonceng | Simulasi uji kegunaan pada pencahayaan redup dan gawai lambat |
+Line 576: | **Jam 21.00 – 24.00** | Baking Golden Cache & Rehearsal | Penyimpanan 10 berkas audio fallback luring, pengetesan skenario reject, & gladi panggung | Uji coba putus koneksi internet total di panggung demo |
+Line 578: ### 8.3 Skrip Demo Panggung Juri (5 Menit Terukur)
+Line 580: - **Menit 01.00 – 02.15 (Live Dialect Voice Interaction):** Presenter berbicara ke mikrofon panggung dalam Basa Jawa: *"Nyuwun sewu, kulo badhe nyuwun pirsa caranipun ngurus KTP ingkang ical kepripun nggih?"* Sistem merespons dalam Basa Jawa santun berlatensi 1,8 detik, menjelaskan syarat pengurusan dan menegaskan biaya Rp 0.
+Line 581: - **Menit 02.15 – 03.30 (Live Visual Form Explainer & Privacy Masking):** Meletakkan selembar formulir fisik F-1.01 Kemendagri di depan kamera. Sistem mengenali lembaran formulir, menyorot kolom nama orang tua dengan kotak hijau, seraya membacakan panduannya. Presenter membuka tab *Network Inspector* browser untuk membuktikan kepada juri bahwa kotak tulisan tangan NIK telah diisi piksel hitam solid sebelum frame gambar dikirim ke cloud (Bukti Kepatuhan UU PDP).

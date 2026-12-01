@@ -1,0 +1,201 @@
+﻿
+================================================================================
+FILE: plan_community_impact_pasarlokal_iter1.md
+================================================================================
+## 5. Analisis Privasi & Data Flow Trace (Kepatuhan UU PDP No. 27/2022)
+
+### 5.1 Landasan Hukum UU No. 27/2022 & Klasifikasi Data Pasar
+Sistem dirancang untuk sepenuhnya mematuhi Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP). Klasifikasi data dalam arsitektur PasarLokal AI diatur sebagai berikut:
+
+- **Data Pribadi Umum (Pasal 4 Ayat 2 UU PDP):** Nama panggilan pedagang dan nomor telepon WhatsApp. Digunakan semata-mata untuk pengiriman respons pesan suara.
+- **Data Non-Pribadi Komoditas:** Citra keranjang cabai/sayur, koordinat bounding box cacat mutu, estimasi bobot, dan nama pasar. Data ini berstatus data publik agregat.
+- **Data Sensitif Finansial:** PasarLokal AI **TIDAK PERNAH** meminta nomor rekening bank, PIN perbankan, nomor NIK KTP, atau catatan pembukuan rahasia pedagang.
+
+### 5.2 Penelusuran Aliran Data Riil (4-Stage Data Flow Trace)
+Penelusuran aliran data berikut membuktikan bahwa prinsip minimisasi data (*Data Minimization*) dan ketiadaan retensi yang tidak perlu (*Zero Unnecessary Retention*) ditegakkan di seluruh lapisan sistem:
+
+```
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ TAHAP 1: AKUISISI & STRIPPING METADATA ON-DEVICE                                       │
+│ - Pengguna mengambil foto komoditas atau merekam suara di PWA / WhatsApp.              │
+│ - Sanitasi Sisi Klien: Metadata lokasi presisi tinggi (EXIF GPS) dibuang otomatis.     │
+│   Lokasi hanya dipetakan ke tingkat kecamatan atau kode pasar resmi (misal: "BDG-03"). │
+│ - Pemeriksaan Blur OpenCV WebAssembly lokal; jika blur, data tidak dikirim ke cloud.   │
+└───────────────────────────────────────────┬────────────────────────────────────────────┘
+                                            │ Transmisi Aman Enkripsi TLS 1.3
+                                            ▼
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ TAHAP 2: INFERENSI CLOUD TERTARGET & STATELESS                                         │
+│ - Komponen: Google Vertex AI (Gemini 1.5 Flash) & OpenAI Whisper API.                  │
+│ - Lokasi Cloud Region: Server Vertex AI asia-southeast1 (Singapura).                   │
+│ - Kebijakan Retensi Vendor: Model stateless; data payload citra/audio tidak disimpan   │
+│   secara permanen dan TIDAK DIGUNAKAN untuk melatih ulang model dasar penyedia.        │
+│ - Waktu Retensi RAM Server: Maksimal 60 detik selama pemrosesan inferensi berlangsung. │
+└───────────────────────────────────────────┬────────────────────────────────────────────┘
+                                            │ Ekstraksi JSON Tabular
+                                            ▼
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ TAHAP 3: BASIS DATA HARGA & LOGIKA DETERMINISTIK LOKAL                                 │
+│ - Citra mentah foto sayuran DIHAPUS SEGERA dari penyimpanan scratch server.            │
+│ - Hanya metadata numerik yang disimpan ke database lokal terenkripsi AES-256:          │
+│   {pasar_id: "BDG-03", komoditas: "cabai_rawit", grade_a: 82%, ts: 2026-11-13T04:30Z}  │
+│ - Eksekusi formula harga eceran wajar non-LLM berlangsung di memori backend.           │
+└───────────────────────────────────────────┬────────────────────────────────────────────┘
+                                            │ Sintesis Voice Response MP3
+                                            ▼
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ TAHAP 4: PENGIRIMAN EGRESS KEPADA PEDAGANG (BERBASIS PERSETUJUAN)                      │
+│ - Berkas audio MP3 balasan dikirimkan ke pedagang via WhatsApp Webhook / PWA Audio.    │
+│ - Hak Subjek Data: Pedagang berhak meminta penghapusan riwayat transaksi lapaknya     │
+│   kapan saja melalui perintah suara: "Hapus riwayat lapak saya" (UU PDP Pasal 8).      │
+└────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+
+================================================================================
+FILE: plan_health_wellbeing_pandugula_iter1.md
+================================================================================
+## 5. Analisis Privasi & Data Flow Trace (Kepatuhan UU PDP No. 27/2022)
+
+### 5.1 Landasan Hukum UU No. 27/2022 & Klasifikasi Data Kesehatan Pribadi
+Penerapan sistem pada ranah kesehatan tunduk secara ketat pada UU No. 27/2022 tentang Pelindungan Data Pribadi:
+- **Data Pribadi yang Bersifat Spesifik (Pasal 4 Ayat 2 Huruf a UU PDP):** Catatan riwayat kesehatan, riwayat diagnosis diabetes keluarga, dan estimasi beban glikemik piring harian. Seluruh data ini wajib diproses dengan persetujuan eksplisit (*explicit consent*) dan disimpan dalam format terenkripsi penuh.
+- **Citra Piring Makanan:** Foto piring makanan warteg berstatus non-identitas. Kamera aplikasi dikunci pada rasio aspek 1:1 makro dan secara aktif menolak foto yang memuat wajah manusia (*Face Detection Scrubber* sisi klien).
+
+### 5.2 Protokol Penelusuran Aliran Data Riil (4-Stage Data Flow Trace)
+Penelusuran aliran data berikut memastikan transparansi penuh atas pergerakan data dari gawai pengguna ke infrastruktur pemrosesan:
+
+```
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ TAHAP 1: AKUISISI & SANITASI PRIVASI ON-DEVICE                                         │
+│ - Kamera menangkap citra piring makanan di peramban klien.                             │
+│ - PII & Face Scrubber Lokal: Memastikan tidak ada wajah atau kartu identitas di frame. │
+│ - Uji Ketajaman Laplacian Sisi Klien: Jika buram (Var < 100), foto langsung dibuang di  │
+│   perangkat tanpa pernah diunggah ke internet (menghemat kuota & menjaga privasi).     │
+└───────────────────────────────────────────┬────────────────────────────────────────────┘
+                                            │ Transmisi Aman Enkripsi TLS 1.3
+                                            ▼
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ TAHAP 2: INFERENSI CLOUD TERTARGET (STATELESS VERTEX AI)                               │
+│ - Lokasi Cloud: Google Vertex AI region asia-southeast1 (Singapura).                   │
+│ - Payload: Citra terkompresi WebP 1024x1024 tanpa metadata nama atau nomor identitas.  │
+│ - Kebijakan Retensi: Model inferensi bersifat stateless tanpa penyimpanan permanen.    │
+│ - Foto piring mentah DIHAPUS OTOMATIS dari memori RAM server dalam tempo < 60 detik.   │
+└───────────────────────────────────────────┬────────────────────────────────────────────┘
+                                            │ Output JSON Bounding Box & Label
+                                            ▼
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ TAHAP 3: KALKULASI DETERMINISTIK & BUKU HARIAN LOKAL                                   │
+│ - Data JSON diproses oleh Deterministic Glycemic Engine di server backend.             │
+│ - Log buku harian makan pengguna disimpan di database terenkripsi AES-256 lokal gawai  │
+│   (SQLCipher) atau private database Supabase jika pengguna memilih sinkronisasi multi. │
+└───────────────────────────────────────────┬────────────────────────────────────────────┘
+                                            │ Visualisasi Interaktif
+                                            ▼
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ TAHAP 4: TAMPILAN EGRESS & PENJAMINAN HAK SUBJEK DATA                                  │
+│ - Dasbor menampilkan Gauge Beban Glikemik dan rekomendasi pertukaran Rp 0.            │
+│ - Hak Subjek Data: Pengguna memiliki tombol "Hapus Seluruh Riwayat Konsumsi Saya"      │
+│   kapan saja sesuai hak penghapusan data (right to be forgotten) UU PDP Pasal 8.       │
+└────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+
+================================================================================
+FILE: plan_learning_growth_terampilvokasi_iter1.md
+================================================================================
+## 5. Analisis Privasi & Data Flow Trace (Kepatuhan UU PDP No. 27/2022)
+
+### 5.1 Landasan Hukum UU No. 27/2022 & Klasifikasi Data
+Sebagian besar siswa kelas XII SMK berusia antara 17 hingga 18 tahun. Berdasarkan **Pasal 25 UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi**, pemrosesan data pribadi anak wajib mendapatkan persetujuan dari orang tua/wali dan/atau institusi pendidikan yang bersangkutan.
+
+Klasifikasi data yang dikelola dalam sistem:
+- **Data Pribadi Spesifik (Pasal 4 ayat 2 UU PDP):** Rekaman visual wajah siswa (data biometrik pengenal wajah) dan catatan evaluasi kompetensi individu.
+- **Data Pribadi Umum (Pasal 4 ayat 3 UU PDP):** Nama lengkap, NISN, nama satuan pendidikan, nomor kontak WhatsApp, dan koordinat geospasial domisili tingkat kecamatan.
+
+### 5.2 Penelusuran Aliran Data Riil (4-Stage Data Flow Trace)
+
+```
++──────────────────────────────────────────────────────────────────────────────────────────────────────+
+|                           PENELUSURAN ALIRAN DATA RIIL (DATA FLOW TRACE)                             |
++──────────────────────────────────────────────────────────────────────────────────────────────────────+
+|                                                                                                      |
+| TAHAP 1: INPUT LOKAL PADA GAWAI SISWA (ON-DEVICE CLIENT BROWSER)                                     |
+| ├── Perekaman video di bilik bengkel via kamera smartphone.                                          |
+| ├── Fitur "Face Privacy Blur": Ekstraksi bounding box wajah secara lokal pada canvas sebelum video    |
+| │   diunggah (opsi pengaburan visual identitas wajah siswa demi pelindungan privasi anak).          |
+| └── Penandatanganan persetujuan digital eksplisit (Consent Checkbox) oleh siswa/guru sesuai Pasal 25.|
+|                                                                                                      |
+| TAHAP 2: TRANSMISI DATA KE SERVER BACKEND (EGRESS TO PRIVATE BACKEND)                                |
+| ├── Protokol aman HTTPS TLS 1.3 dengan autentikasi berbasis Bearer JWT Token.                        |
+| ├── Data teks pribadi (NISN, nomor WhatsApp) dienkrpsi di tingkat kolom (AES-256-GCM).               |
+| └── Wilayah hosting server: Region Jakarta (Equinix JK1 / AWS ap-southeast-3 Jakarta).               |
+|                                                                                                      |
+| TAHAP 3: TRANSMISI KE MODEL API PIHAK KETIGA (VISION LLM PAYLOAD FILTERING)                          |
+| ├── Frame visual yang dikirim ke Google Gemini 1.5 Flash Vision HANYA memuat potongan benda kerja,  |
+| │   posisi tangan, stang las, dan peralatan APD bengkel.                                             |
+| └── TIDAK ADA metadata identitas diri (nama siswa, NISN, kontak HP, alamat rumah) yang disertakan    |
+|     ke dalam payload panggilan API model pihak ketiga! Transmisi API murni bersifat anonim.          |
+|                                                                                                      |
+| TAHAP 4: RETENSI PENYIMPANAN & PENGHAPUSAN DATA (DATA RETENTION POLICY)                              |
+| ├── Berkas video mentah praktikum disimpan di Object Storage terenkripsi (Cloudflare R2 / Wasabi S3).|
+| └── Kebijakan Retensi: Berkas video mentah otomatis diarsipkan ke cold storage setelah 6 bulan sejak |
+|     kelulusan siswa, dan dihapus permanen dalam tempo 12 bulan kecuali siswa memilih menyimpannya    |
+|     di portofolio publik aktifnya (Kepatuhan Prinsip Pembatasan Penyimpanan Pasal 16 UU PDP).        |
+|                                                                                                      |
++──────────────────────────────────────────────────────────────────────────────────────────────────────+
+```
+
+---
+
+
+================================================================================
+FILE: plan_inclusive_access_suarawarga_iter1.md
+================================================================================
+## 5. Analisis Privasi & Data Flow Trace (Kepatuhan UU PDP No. 27/2022)
+
+### 5.1 Landasan Hukum UU No. 27/2022 & Klasifikasi Data Pribadi
+Sesuai **Pasal 4 ayat 2 UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi**, data kependudukan berupa Nomor Induk Kependudukan (NIK), Nomor Kartu Keluarga, data biometrik, data anak, dan riwayat kesehatan diklasifikasikan sebagai **Data Pribadi yang Bersifat Spesifik**.
+
+Pelanggaran terhadap kerahasiaan data pribadi spesifik ini diancam sanksi administratif dan pidana denda hingga miliaran rupiah. Oleh karena itu, SuaraWarga AI mengadopsi prinsip arsitektur **Zero-Cloud-Storage of Specific Personal Data**.
+
+### 5.2 Penelusuran Aliran Data Riil (4-Stage Data Flow Trace)
+
+```
++──────────────────────────────────────────────────────────────────────────────────────────────────────+
+|                           PENELUSURAN ALIRAN DATA RIIL (DATA FLOW TRACE)                             |
++──────────────────────────────────────────────────────────────────────────────────────────────────────+
+|                                                                                                      |
+| TAHAP 1: INPUT SENSOR PADA GAWAI WARGA (ON-DEVICE CLIENT HARDWARE)                                   |
+| ├── Perekaman audio suara via mikrofon gawai dan pemotretan formulir via kamera belakang.            |
+| ├── Pemrosesan Lokal Memori Klien (HTML5 Canvas 2D / WebGL):                                         |
+| │   - Deteksi pola visual garis kolom formulir resmi (misal: F-1.01 Kemendagri).                  |
+| │   - PENYENSORAN PIKSEL (MASKING): Seluruh kotak isian tulisan tangan (area NIK, nama, tanda tangan)|
+| │     secara otomatis diisi piksel warna hitam solid (solid black overlay) langsung di memori gawai! |
+| └── Redaksi Suara Lokal: Deretan angka 16 digit lisan diubah menjadi token [NOMOR_TEREDAKSI].        |
+|                                                                                                      |
+| TAHAP 2: TRANSMISI DATA KE SERVER BACKEND (SECURE TRANSIT OVER TLS 1.3)                              |
+| ├── Payload citra yang dikirimkan ke cloud HANYA memuat layout struktur template kosong!             |
+| ├── Transmisi diamankan melalui protokol HTTPS TLS 1.3 dengan enkripsi simetris AES-256-GCM.        |
+| └── Lokasi hosting server: Cloud Region Jakarta (AWS ap-southeast-3 / Google Cloud asia-southeast2).|
+|                                                                                                      |
+| TAHAP 3: TRANSMISI KE MODEL API PIHAK KETIGA (ZERO PII SENT TO LLM)                                  |
+| ├── Payload yang dikirim ke Google Gemini / OpenAI HANYA berisi:                                     |
+| │   "Bagaimana cara menuntun pengisian kolom 4 formulir F-1.01 dalam Basa Jawa Krama?"               |
+| └── SAMA SEKALI TIDAK MENGANDUNG NIK, NAMA ASLI, ATAU DATA IDENTITAS WARGA DI SERVER PIHAK KETIGA!    |
+|                                                                                                      |
+| TAHAP 4: RETENSI PENYIMPANAN & PENGHAPUSAN MEMORI (ZERO CLOUD STORAGE POLICY)                        |
+| ├── Tidak ada basis data pengguna di cloud yang menyimpan rekaman identitas kependudukan warga.      |
+| └── Sesi audio bersifat fana (ephemeral state) pada Redis in-memory cache: seluruh rekaman audio     |
+|     dan transkrip DIHAPUS OTOMATIS secara permanen dalam tempo 60 detik setelah respons audio selesai |
+|     dialirkan ke gawai warga (Kepatuhan Prinsip Pembatasan Tujuan Pasal 16 UU PDP).                  |
+|                                                                                                      |
++──────────────────────────────────────────────────────────────────────────────────────────────────────+
+```
+
+---
+

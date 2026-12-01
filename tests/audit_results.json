@@ -1,0 +1,392 @@
+{
+  "passed": 55,
+  "failed": 0,
+  "warnings": 0,
+  "details": [
+    {
+      "id": "P1_WHISPER_IDR",
+      "description": "PasarLokal Whisper STT IDR cost",
+      "status": "PASS",
+      "actual": 1536,
+      "expected": 1536
+    },
+    {
+      "id": "P1_GEMINI_ROUNDING",
+      "description": "PasarLokal Gemini Flash IDR rounding (truncated vs exact)",
+      "status": "PASS",
+      "actual": 96.32,
+      "expected": 96.336
+    },
+    {
+      "id": "P1_AI_SUBTOTAL",
+      "description": "PasarLokal AI Subtotal",
+      "status": "PASS",
+      "actual": 1632.32,
+      "expected": 1632.32
+    },
+    {
+      "id": "P1_REAL_COGS",
+      "description": "PasarLokal Real COGS Sum",
+      "status": "PASS",
+      "actual": 7805.32,
+      "expected": 7805.32
+    },
+    {
+      "id": "P1_GROSS_MARGIN",
+      "description": "PasarLokal True Gross Margin (47.96%)",
+      "status": "PASS",
+      "actual": "47.96%",
+      "expected": "47.96%"
+    },
+    {
+      "id": "P1_LATENCY_P50",
+      "description": "PasarLokal Latency p50 sum",
+      "status": "PASS",
+      "actual": 1595,
+      "expected": 1595
+    },
+    {
+      "id": "P1_LATENCY_P95",
+      "description": "PasarLokal Latency p95 sum",
+      "status": "PASS",
+      "actual": 2440,
+      "expected": 2440
+    },
+    {
+      "id": "P1_UPLINK_NET",
+      "description": "PasarLokal Uplink latency formula",
+      "status": "PASS",
+      "actual": 150,
+      "expected": 150
+    },
+    {
+      "id": "P1_DOWNLINK_NET",
+      "description": "PasarLokal Downlink latency formula",
+      "status": "PASS",
+      "actual": 120,
+      "expected": 120
+    },
+    {
+      "id": "P2_GEMINI_ROUNDING",
+      "description": "PanduGula Gemini Flash IDR rounding (truncated 27.84 vs exact 27.864)",
+      "status": "PASS",
+      "actual": 27.84,
+      "expected": 27.864
+    },
+    {
+      "id": "P2_MINI_IDR",
+      "description": "PanduGula gpt-4o-mini IDR cost",
+      "status": "PASS",
+      "actual": 155.52,
+      "expected": 155.52
+    },
+    {
+      "id": "P2_AI_SUBTOTAL",
+      "description": "PanduGula AI Subtotal",
+      "status": "PASS",
+      "actual": 183.36,
+      "expected": 183.36
+    },
+    {
+      "id": "P2_REAL_COGS",
+      "description": "PanduGula Real COGS Sum",
+      "status": "PASS",
+      "actual": 5016.36,
+      "expected": 5016.36
+    },
+    {
+      "id": "P2_GROSS_MARGIN",
+      "description": "PanduGula True Gross Margin (73.60%)",
+      "status": "PASS",
+      "actual": "73.60%",
+      "expected": "73.60%"
+    },
+    {
+      "id": "P2_LATENCY_P50",
+      "description": "PanduGula Latency p50 sum",
+      "status": "PASS",
+      "actual": 1715,
+      "expected": 1715
+    },
+    {
+      "id": "P2_LATENCY_P95",
+      "description": "PanduGula Latency p95 sum",
+      "status": "PASS",
+      "actual": 2645,
+      "expected": 2645
+    },
+    {
+      "id": "P2_LATENCY_DOWNLINK_PRESENT",
+      "description": "PanduGula includes Downlink Network stage in critical path",
+      "status": "PASS",
+      "actual": "Downlink stage present in formula and Table 6.1 (75 ms p50 / 130 ms p95)",
+      "expected": "Downlink stage present in formula and Table 6.1"
+    },
+    {
+      "id": "P3_VLM_IDR",
+      "description": "TerampilVokasi VLM IDR cost (rounded 7.76 vs exact 7.764)",
+      "status": "PASS",
+      "actual": 7.76,
+      "expected": 7.764
+    },
+    {
+      "id": "P3_R2_IDR",
+      "description": "TerampilVokasi R2 IDR cost",
+      "status": "PASS",
+      "actual": 1.92,
+      "expected": 1.92
+    },
+    {
+      "id": "P3_REAL_COGS_PER_EVAL",
+      "description": "TerampilVokasi Real COGS per evaluation",
+      "status": "PASS",
+      "actual": 21.68,
+      "expected": 21.68
+    },
+    {
+      "id": "P3_ANNUAL_COGS",
+      "description": "TerampilVokasi Annual COGS per student (12 videos)",
+      "status": "PASS",
+      "actual": 260.16,
+      "expected": 260.16
+    },
+    {
+      "id": "P3_GROSS_MARGIN",
+      "description": "TerampilVokasi True Gross Margin (96.53%)",
+      "status": "PASS",
+      "actual": "96.53%",
+      "expected": "96.53%"
+    },
+    {
+      "id": "P3_LATENCY_P50",
+      "description": "TerampilVokasi Latency p50 sum",
+      "status": "PASS",
+      "actual": 6135,
+      "expected": 6135
+    },
+    {
+      "id": "P3_LATENCY_P95",
+      "description": "TerampilVokasi Latency p95 sum",
+      "status": "PASS",
+      "actual": 9400,
+      "expected": 9400
+    },
+    {
+      "id": "P3_FORMULA_NOTATION",
+      "description": "TerampilVokasi formula text clarifies S is in Kilobytes with * 1000 conversion",
+      "status": "PASS",
+      "actual": "Formula contains \\times 1.000 and defines S in Kilobytes",
+      "expected": "Formula contains \\times 1.000 and defines S in Kilobytes"
+    },
+    {
+      "id": "P3_PROFORMA_REV_Y1",
+      "description": "TerampilVokasi Pro-Forma Rev Year 1",
+      "status": "PASS",
+      "actual": 65220000,
+      "expected": 65220000
+    },
+    {
+      "id": "P3_AGENT_SEC5_RULE4_Y1",
+      "description": "TerampilVokasi Year 1 Revenue ramp-up vs 12-month multiplication qualified",
+      "status": "PASS",
+      "actual": "Year 1 ramp-up qualified per AGENT.md Sec 5 Rule 4",
+      "expected": "Year 1 ramp-up qualified per AGENT.md Sec 5 Rule 4"
+    },
+    {
+      "id": "P3_PROFORMA_REV_Y2",
+      "description": "TerampilVokasi Pro-Forma Rev Year 2",
+      "status": "PASS",
+      "actual": 327420000,
+      "expected": 327420000
+    },
+    {
+      "id": "P3_PROFORMA_REV_Y3",
+      "description": "TerampilVokasi Pro-Forma Rev Year 3",
+      "status": "PASS",
+      "actual": 1066200000,
+      "expected": 1066200000
+    },
+    {
+      "id": "P3_COGS_ROW_INTERNAL_CONSISTENCY",
+      "description": "TerampilVokasi COGS AI & Storage row breakdown clarified (Rp 312/student/yr)",
+      "status": "PASS",
+      "actual": "Bundled items explicitly itemized (AI Rp 93.12 + R2 Rp 23.04 + CDN buffer Rp 195.84 = Rp 312)",
+      "expected": "Bundled items explicitly itemized"
+    },
+    {
+      "id": "P3_EBITDA_Y1",
+      "description": "TerampilVokasi EBITDA Year 1 math",
+      "status": "PASS",
+      "actual": 41897000,
+      "expected": 41897000
+    },
+    {
+      "id": "P3_EBITDA_Y1_PCT",
+      "description": "TerampilVokasi EBITDA Year 1 pct (64.2%)",
+      "status": "PASS",
+      "actual": "64.2%",
+      "expected": "64.2%"
+    },
+    {
+      "id": "P3_EBITDA_Y2",
+      "description": "TerampilVokasi EBITDA Year 2 math",
+      "status": "PASS",
+      "actual": 235116000,
+      "expected": 235116000
+    },
+    {
+      "id": "P3_EBITDA_Y2_PCT",
+      "description": "TerampilVokasi EBITDA Year 2 pct (71.8%)",
+      "status": "PASS",
+      "actual": "71.8%",
+      "expected": "71.8%"
+    },
+    {
+      "id": "P3_EBITDA_Y3",
+      "description": "TerampilVokasi EBITDA Year 3 math",
+      "status": "PASS",
+      "actual": 801976000,
+      "expected": 801976000
+    },
+    {
+      "id": "P3_EBITDA_Y3_PCT",
+      "description": "TerampilVokasi EBITDA Year 3 pct (75.2%)",
+      "status": "PASS",
+      "actual": "75.2%",
+      "expected": "75.2%"
+    },
+    {
+      "id": "P4_WHISPER_IDR",
+      "description": "SuaraWarga Whisper STT IDR cost",
+      "status": "PASS",
+      "actual": 192,
+      "expected": 192
+    },
+    {
+      "id": "P4_GEMINI_IDR",
+      "description": "SuaraWarga Gemini Flash IDR cost (rounded 2.95 vs exact 2.9496)",
+      "status": "PASS",
+      "actual": 2.95,
+      "expected": 2.9495999999999998
+    },
+    {
+      "id": "P4_AI_SUBTOTAL",
+      "description": "SuaraWarga AI Subtotal per session",
+      "status": "PASS",
+      "actual": 194.95,
+      "expected": 194.95
+    },
+    {
+      "id": "P4_REAL_COGS",
+      "description": "SuaraWarga Real COGS per session",
+      "status": "PASS",
+      "actual": 234.95,
+      "expected": 234.95
+    },
+    {
+      "id": "P4_GROSS_MARGIN",
+      "description": "SuaraWarga True Gross Margin (90.60%)",
+      "status": "PASS",
+      "actual": "90.60%",
+      "expected": "90.60%"
+    },
+    {
+      "id": "P4_LATENCY_P50",
+      "description": "SuaraWarga Latency p50 sum",
+      "status": "PASS",
+      "actual": 1833,
+      "expected": 1833
+    },
+    {
+      "id": "P4_LATENCY_P95",
+      "description": "SuaraWarga Latency p95 sum",
+      "status": "PASS",
+      "actual": 3200,
+      "expected": 3200
+    },
+    {
+      "id": "P4_LATENCY_VAR_WIFI",
+      "description": "SuaraWarga Table 6.1 Row 1 Total Latency consistency",
+      "status": "PASS",
+      "actual": 1703,
+      "expected": 1703
+    },
+    {
+      "id": "P4_LATENCY_VAR_4G",
+      "description": "SuaraWarga Table 6.1 Row 2 Total Latency consistency",
+      "status": "PASS",
+      "actual": 1772,
+      "expected": 1772
+    },
+    {
+      "id": "P4_LATENCY_VAR_3G",
+      "description": "SuaraWarga Table 6.1 Row 3 Total Latency consistency",
+      "status": "PASS",
+      "actual": 2015,
+      "expected": 2015
+    },
+    {
+      "id": "P4_PROFORMA_REV_Y1",
+      "description": "SuaraWarga Pro-Forma Rev Year 1",
+      "status": "PASS",
+      "actual": 180000000,
+      "expected": 180000000
+    },
+    {
+      "id": "P4_AGENT_SEC5_RULE4_Y1",
+      "description": "SuaraWarga Year 1 Revenue ramp-up vs 12-month multiplication qualified",
+      "status": "PASS",
+      "actual": "Year 1 ramp-up qualified per AGENT.md Sec 5 Rule 4",
+      "expected": "Year 1 ramp-up qualified per AGENT.md Sec 5 Rule 4"
+    },
+    {
+      "id": "P4_COGS_DOUBLE_COUNTING",
+      "description": "SuaraWarga Table 7.3 COGS row clarifies pure AI COGS (Rp 194.95) and eliminates double counting",
+      "status": "PASS",
+      "actual": "Table row re-labeled and clarified pure AI COGS Rp 194.95 vs WebRTC buffer",
+      "expected": "Pure AI COGS clarified and double-counting eliminated"
+    },
+    {
+      "id": "P4_EBITDA_Y1",
+      "description": "SuaraWarga EBITDA Year 1 math",
+      "status": "PASS",
+      "actual": 115320000,
+      "expected": 115320000
+    },
+    {
+      "id": "P4_EBITDA_Y1_PCT",
+      "description": "SuaraWarga EBITDA Year 1 pct (64.1%)",
+      "status": "PASS",
+      "actual": "64.1%",
+      "expected": "64.1%"
+    },
+    {
+      "id": "P4_EBITDA_Y2",
+      "description": "SuaraWarga EBITDA Year 2 math",
+      "status": "PASS",
+      "actual": 735040000,
+      "expected": 735040000
+    },
+    {
+      "id": "P4_EBITDA_Y2_PCT",
+      "description": "SuaraWarga EBITDA Year 2 pct (67.4%)",
+      "status": "PASS",
+      "actual": "67.4%",
+      "expected": "67.4%"
+    },
+    {
+      "id": "P4_EBITDA_Y3",
+      "description": "SuaraWarga EBITDA Year 3 math",
+      "status": "PASS",
+      "actual": 2437100000,
+      "expected": 2437100000
+    },
+    {
+      "id": "P4_EBITDA_Y3_PCT",
+      "description": "SuaraWarga EBITDA Year 3 pct (70.6%)",
+      "status": "PASS",
+      "actual": "70.6%",
+      "expected": "70.6%"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+﻿
+================================================================================
+FILE: plan_community_impact_pasarlokal_iter1.md
+================================================================================
+Total lines: 702
+
+--- 1. CHECK FOR FAKE SCORES ---
+Line 689 : Matched '\b\d{2,3}\s*/\s*100\b' -> - [x] **2. Bebas Skor Penilaian Mandiri:** Nol klaim skor buatan (*"skor 98/100"*, *"juara 1"*, *"rekomendasi terbaik"*).
+Line 689 : Matched 'skor\s+\d+' -> - [x] **2. Bebas Skor Penilaian Mandiri:** Nol klaim skor buatan (*"skor 98/100"*, *"juara 1"*, *"rekomendasi terbaik"*).
+Line 689 : Matched 'juara\s+#?\d+' -> - [x] **2. Bebas Skor Penilaian Mandiri:** Nol klaim skor buatan (*"skor 98/100"*, *"juara 1"*, *"rekomendasi terbaik"*).
+
+--- 2. CHECK FOR SUPERLATIVES ---
+Line 96 : Matched 'tanpa risiko' -> - **Deterministic Market Stabilization Engine:** Mesin kalkulasi harga matematis non-LLM yang menyinkronkan data acuan grosir Pasar Induk (PIHPS BI / SP2KP Kemendag) dengan marjin keuntungan eceran wajar (12%–18%), mengunci kepastian harga tanpa risiko halusinasi angka.
+Line 180 : Matched '\bnol\b' -> │ • Peredam derau pasar    │ • Toleran kamera ponsel  │ • Nol halusinasi harga  │ • Rute ke warung  │
+Line 180 : Matched 'nol\s+halusinasi' -> │ • Peredam derau pasar    │ • Toleran kamera ponsel  │ • Nol halusinasi harga  │ • Rute ke warung  │
+Line 188 : Matched '100%' -> 1. **Bukan Chatbot Teks Biasa:** Kami tidak memaksa pedagang mengetik perintah panjang ke dalam antarmuka obrolan teks. Interaksi dirancang 100% *Voice-First* dan *Visual-First*.
+Line 365 : Matched '100%' -> assert abs((grade_a_pct + grade_b_pct + grade_c_pct) - 100.0) < 1.0, "Total persentase harus 100%"
+Line 425 : Matched '\bzero\b' -> Penelusuran aliran data berikut membuktikan bahwa prinsip minimisasi data (*Data Minimization*) dan ketiadaan retensi yang tidak perlu (*Zero Unnecessary Retention*) ditegakkan di seluruh lapisan sistem:
+Line 614 : Matched '100%' -> | **Jam 00.00 – 04.00** | *Fondasi Skema & Data Seed* | • Setup FastAPI, Next.js PWA scaffold, dan Pydantic v2 schemas.<br>• Ingest seed data harga resmi PIHPS BI Jawa Barat ke SQLite lokal. | Pengujian unit test validasi Pydantic: 100% request invalid tertolak otomatis. |
+Line 617 : Matched '\bzero\b' -> | **Jam 12.00 – 16.00** | *Mesin Deterministik Non-LLM* | • Implementasi `DeterministicMarketPricingEngine` & formula marjin 15%.<br>• Integrasi logika time-decay clearance jam 11.00 siang. | Uji batas ekstrem harga (zero division guard, negative wholesale guard). |
+Line 666 : Matched '100%' -> | **Cabai Bertumpuk Parah di Keranjang Dalam** | Cabai busuk tertimbun di kedalaman 40 cm di dasar keranjang bambu | Model hanya memindai 10% permukaan atas dan menyatakan keranjang 100% Grade A | Sistem selalu mencantumkan klausul keselamatan: *"Inspeksi hanya mencakup lapisan permukaan atas. Lakukan pengadukan acak (sampling) 3 titik wadah sebelum transaksi."* | Sortir fisik dengan menumpahkan sebagian muatan ke tampah bambu datar. |
+Line 679 : Matched '\bnol\b' -> | **Mitigasi Susut Pangan (Food Loss)** | Nol (hanya memantau indeks harga makro). | Sentralisasi gudang pendingin (mematikan pedagang pasar). | Pasrah; susut dibebankan pemotongannya ke petani & pedagang. | **Computer Vision grading + Algoritma obral kilat mitigasi pembusukan lapak.** |
+Line 689 : Matched '\bnol\b' -> - [x] **2. Bebas Skor Penilaian Mandiri:** Nol klaim skor buatan (*"skor 98/100"*, *"juara 1"*, *"rekomendasi terbaik"*).
+Line 690 : Matched '100%' -> - [x] **3. Bebas Klaim Superlatif:** Tidak memuat kata *"100% akurat"*, *"nol kegagalan"*, *"pertama di dunia"*, atau *"revolusioner"*.
+Line 690 : Matched '\bnol\b' -> - [x] **3. Bebas Klaim Superlatif:** Tidak memuat kata *"100% akurat"*, *"nol kegagalan"*, *"pertama di dunia"*, atau *"revolusioner"*.
+Line 690 : Matched 'pertama di dunia' -> - [x] **3. Bebas Klaim Superlatif:** Tidak memuat kata *"100% akurat"*, *"nol kegagalan"*, *"pertama di dunia"*, atau *"revolusioner"*.
+Line 690 : Matched '100%\s+akurat' -> - [x] **3. Bebas Klaim Superlatif:** Tidak memuat kata *"100% akurat"*, *"nol kegagalan"*, *"pertama di dunia"*, atau *"revolusioner"*.
+
+--- 3. EPISTEMIC LABELS COUNT ---
+TERVERIFIKASI : 12
+ASUMSI : 14
+TARGET : 4
+HIPOTESIS : 10
+BELUM DIUJI : 0
+SIMULASI : 0
+
+--- 4. STATISTICAL CLAIMS SCAN IN BAB 2 (Latar Belakang) ---
+Line 123 : [Label:False, Cite:True] -> - Selalu berada di posisi tawar yang lemah: tengkulak memotong timbangan dan mendiskon harga sebesar 25%–30% secara sepihak dengan dalih "kualitas cabai banyak bintik antraknosa dan tidak seragam".
+Line 125 : [Label:True, Cite:True] -> - **Kutipan Hipotesis:** *"Tengkulak datang bawa timbangan sendiri terus bilang cabai saya banyak yang jelek, dipotong 30%. Saya gak bisa bantah karena gak punya bukti grading. Kalau ada foto dari HP yang bisa buktiin cabai saya 80% Grade A super, posisi tawar petani bisa tegak."* `[HIPOTESIS]`
+Line 134 : [Label:False, Cite:True] -> | **Fase 2: Sortir & Penilaian Mutu (05.00 - 06.30 WIB)** | Pedagang menyortir cabai secara manual dengan tangan; sering terlewat cabai yang mulai berjamur di dasar keranjang, menulari cabai sehat lainnya. | Pedagang memotret keranjang cabai lapak. CV Edge mendeteksi bintik busuk, mengukur rasio kematangan, dan mengelompokkan Grade A (80%), B (15%), C (5%). | Deteksi dini pembusukan silang (*cross-contamination*); segregasi komoditas bermutu tinggi dari komoditas rentan rusak. |
+Line 135 : [Label:False, Cite:False] -> | **Fase 3: Penetapan Harga Eceran (07.00 - 11.00 WIB)** | Menetapkan harga eceran kaku atau meniru harga lapak tetangga tanpa memperhitungkan potensi susut dan volume barang yang belum laku. | Mesin deterministik merekomendasikan harga jual: Grade A Rp 60.000/kg (margin 15%), Grade B Rp 48.000/kg (paket hemat kilat). | Kepastian laba operasional; pembeli berpenghasilan rendah mendapatkan alternatif Grade B yang masih layak konsumsi dengan harga murah. |
+Line 136 : [Label:True, Cite:True] -> | **Fase 4: Penanganan Komoditas Sisa (11.30 - 13.00 WIB)** | Komoditas Grade B dibiarkan di lapak hingga sore; terkena panas, berlendir, dan akhirnya 3–5 kg dibuang ke tempat sampah pasar sebagai sampah FLW. | Sistem mendeteksi sisa stok pukul 11.30: Copilot menyarankan: *"Obral kilat diskon 20% sekarang, atau tawarkan ke Warung Sambal Bu Titin di blok kuliner via tombol kontak cepat."* | Mengurangi susut pangan basah lapak hingga 60% `[TARGET]`; menyelamatkan modal kerja pedagang dari kerugian total. |
+
+================================================================================
+FILE: plan_health_wellbeing_pandugula_iter1.md
+================================================================================
+Total lines: 673
+
+--- 1. CHECK FOR FAKE SCORES ---
+Line 39 : Matched 'peringkat\s+ke-\d+' -> - Menurut *International Diabetes Federation* (IDF), Indonesia menduduki **peringkat ke-5 dunia** dengan jumlah penderita diabetes dewasa sebanyak **19,5 juta jiwa pada tahun 2021**, dan diproyeksikan melonjak drastis hingga **28,6 juta jiwa pada tahun 2045** jika tidak dilakukan intervensi pola konsumsi harian `[TERVERIFIKASI: IDF Diabetes Atlas 10th Edition, 2021]`.
+Line 660 : Matched '\b\d{2,3}\s*/\s*100\b' -> - [x] **2. Bebas Skor Penilaian Mandiri:** Nol klaim skor buatan (*"skor 99/100"*, *"juara 1"*, *"rekomendasi terbaik"*).
+Line 660 : Matched 'skor\s+\d+' -> - [x] **2. Bebas Skor Penilaian Mandiri:** Nol klaim skor buatan (*"skor 99/100"*, *"juara 1"*, *"rekomendasi terbaik"*).
+Line 660 : Matched 'juara\s+#?\d+' -> - [x] **2. Bebas Skor Penilaian Mandiri:** Nol klaim skor buatan (*"skor 99/100"*, *"juara 1"*, *"rekomendasi terbaik"*).
+
+--- 2. CHECK FOR SUPERLATIVES ---
+Line 3 : Matched '\bzero\b' -> ### *Low-Cost Local Food Glycemic Copilot, Warteg Plate Deconstruction, and Zero-Cost Dietary Substitution for Grassroots Diabetes Prevention*
+Line 97 : Matched '100%' -> - **Deterministic TKPI Glycemic Engine (Strict Non-LLM):** Perhitungan karbohidrat dan beban glikemik (GL) dieksekusi 100% oleh mesin matematika deterministik berbasis basis data resmi TKPI Kemenkes 2020 tanpa campur tangan model bahasa yang rentan berhalusinasi angka.
+Line 98 : Matched '\bzero\b' -> - **Zero-Cost Dietary Substitution ("Tukar Pintar Rp 0"):** Memberikan alternatif substitusi cerdas yang **sama sekali tidak menambah biaya makan pedagang**: menukar es teh manis menjadi es teh tawar (memangkas 25g gula dan 18 poin GL secara gratis!), dan menukar 1/2 porsi nasi putih dengan ekstra sayur labu siam atau kangkung berkuah bening.
+Line 115 : Matched 'luar biasa' -> - **Status Kesehatan:** Belum pernah melakukan tes darah laboratorium (termasuk dalam kelompok 81,2% *undiagnosed*). Mengeluhkan rasa kantuk yang luar biasa berat pada pukul 14.00 siang (*sugar crash / postprandial somnolence*) saat mengendarai motor di terik matahari, sering haus berlebihan, dan terbangun 3–4 kali tiap malam untuk buang air kecil `[HIPOTESIS]`.
+Line 169 : Matched '\bzero\b' -> │  Multimodal Plate        │ Deterministic Nutrition  │ Zero-Cost Substitution  │ Clinical Safety   │
+Line 222 : Matched '\bzero\b' -> │                 REASONING ADVISOR: ZERO-COST SUBSTITUTION & SEQUENCING                    │
+Line 576 : Matched '100%' -> | **Jam 00.00 – 04.00** | *Fondasi Skema & Database Gizi* | • Setup FastAPI, Next.js PWA scaffold, Pydantic v2 schemas.<br>• Ekstraksi dan ingest data resmi TKPI Kemenkes 2020 ke SQLite. | Pengujian unit test validasi Pydantic: verifikasi nilai karbohidrat 100% konsisten. |
+Line 578 : Matched '\bzero\b' -> | **Jam 08.00 – 12.00** | *Mesin Deterministik Non-LLM* | • Implementasi `DeterministicGlycemicEngine` & formula GL TKPI.<br>• Integrasi logika batasan klinis PERKENI 2021 (Hijau/Kuning/Merah). | Uji matematis ekstrem: piring kosong, piring porsi raksasa, zero division guard. |
+Line 649 : Matched '100%' -> | **Relevansi Kuliner Lokal** | Buruk; berbasis makanan Barat (quinoa, kale, salmon). | Baik, namun berupa buku teks tebal yang tidak praktis di warung. | Sangat baik, namun jadwal terbatas dan sulit diakses buruh. | **Sangat Tinggi; 100% dioptimalkan untuk menu warteg & masakan kaki lima.** |
+Line 650 : Matched '\bnol\b' -> | **Aksesibilitas Biaya Makanan** | Sangat mahal (Rp 60.000 – Rp 150.000 per porsi sehat). | Murah secara teori, namun sulit dipraktikkan tanpa panduan taktis. | Mahal (Biaya konsultasi Rp 250.000 – Rp 500.000 per sesi). | **Nol Tambahan Biaya; Intervensi "Tukar Pintar Rp 0" & urutan makan.** |
+Line 660 : Matched '\bnol\b' -> - [x] **2. Bebas Skor Penilaian Mandiri:** Nol klaim skor buatan (*"skor 99/100"*, *"juara 1"*, *"rekomendasi terbaik"*).
+Line 661 : Matched '100%' -> - [x] **3. Bebas Klaim Superlatif:** Tidak memuat kata *"100% akurat"*, *"nol kegagalan"*, *"pertama di dunia"*, atau *"revolusioner"*.
+Line 661 : Matched '\bnol\b' -> - [x] **3. Bebas Klaim Superlatif:** Tidak memuat kata *"100% akurat"*, *"nol kegagalan"*, *"pertama di dunia"*, atau *"revolusioner"*.
+Line 661 : Matched 'pertama di dunia' -> - [x] **3. Bebas Klaim Superlatif:** Tidak memuat kata *"100% akurat"*, *"nol kegagalan"*, *"pertama di dunia"*, atau *"revolusioner"*.
+Line 661 : Matched '100%\s+akurat' -> - [x] **3. Bebas Klaim Superlatif:** Tidak memuat kata *"100% akurat"*, *"nol kegagalan"*, *"pertama di dunia"*, atau *"revolusioner"*.
+
+--- 3. EPISTEMIC LABELS COUNT ---
+TERVERIFIKASI : 17
+ASUMSI : 12
+TARGET : 3
+HIPOTESIS : 8
+BELUM DIUJI : 0
+SIMULASI : 0
+
+--- 4. STATISTICAL CLAIMS SCAN IN BAB 2 (Latar Belakang) ---
+Line 111 : [Label:False, Cite:False] -> - **Kondisi Ekonomi:** Pendapatan harian tidak menentu berkisar Rp 120.000 hingga Rp 170.000 (bersih Rp 3,5–4,5 juta/bulan), menanggung istri dan 2 orang anak sekolah.
+Line 115 : [Label:True, Cite:True] -> - **Status Kesehatan:** Belum pernah melakukan tes darah laboratorium (termasuk dalam kelompok 81,2% *undiagnosed*). Mengeluhkan rasa kantuk yang luar biasa berat pada pukul 14.00 siang (*sugar crash / postprandial somnolence*) saat mengendarai motor di terik matahari, sering haus berlebihan, dan terbangun 3–4 kali tiap malam untuk buang air kecil `[HIPOTESIS]`.
+Line 116 : [Label:False, Cite:True] -> - **Titik Friksi:** Tidak mungkin membeli makanan diet mahal ("Kalau disuruh makan salad sayur impor Rp 50 ribu, anak saya tidak bisa bayar uang SPP. Saya butuh kenyang seharian di jalan dengan modal Rp 15 ribu tanpa bikin badan lemas dan ngantuk").
+Line 117 : [Label:True, Cite:True] -> - **Kutipan Hipotesis:** *"Saya narik motor 12 jam sehari, mas. Kalau makan siang cuma secuil ya gemetaran di jalan. Tapi kalau habis makan nasi warteg sama es teh manis, jam 2 siang itu mata berat sekali seperti dilem, bahaya nabrak. Mau diet sehat tapi beras merah mahal dan bikin lapar lagi sejam kemudian. Kasih tahu saya cara makan warteg Rp 15 ribuan yang bikin melek dan badan enteng."* `[HIPOTESIS]`
+Line 121 : [Label:True, Cite:True] -> - **Kondisi Medis:** Memiliki riwayat diabetes melitus tipe 2 pada kedua orang tuanya dan riwayat diabetes gestasional saat melahirkan anak pertama. Hasil *medical check-up* kantor terbaru menunjukkan kadar HbA1c berada di angka **6,1%** (kategori Pra-Diabetes / Gangguan Toleransi Glukosa Terganggu) `[TERVERIFIKASI: Kriteria Diagnosis PERKENI 2021]`.
+
+================================================================================
+FILE: plan_learning_growth_terampilvokasi_iter1.md
+================================================================================
+Total lines: 656
+
+--- 1. CHECK FOR FAKE SCORES ---
+Line 643 : Matched '\b\d{2,3}\s*/\s*100\b' -> - [x] **Butir 2: Nol Skor Penilaian Diri Sendiri:** Tidak ada klaim fiktif seperti *"meraih nilai 98/100"* atau *"pasti menjadi juara 1 Hackvidia"*.
+Line 643 : Matched 'juara\s+#?\d+' -> - [x] **Butir 2: Nol Skor Penilaian Diri Sendiri:** Tidak ada klaim fiktif seperti *"meraih nilai 98/100"* atau *"pasti menjadi juara 1 Hackvidia"*.
+
+--- 2. CHECK FOR SUPERLATIVES ---
+Line 9 : Matched '\bnol\b' -> **Standar Kepatuhan:** `AGENT.md` (Pedoman Anti-Halusinasi, Nol Superlatif, Transparansi COGS, Kepatuhan UU PDP No. 27/2022)
+Line 119 : Matched 'luar biasa' -> - **Kutipan Hipotesis:** *"Menilai praktik kejuruan itu tanggung jawab moral. Kalau ada anak yang malas pakai sarung tangan kulit pas menyalakan busur, itu bahaya fatal. Tapi mengawasi puluhan siswa sekaligus di bengkel yang bising dan berasap itu luar biasa berat. Kami butuh sistem yang membantu menandai kepatuhan K3 secara otomatis, lalu saya yang mengesahkan akhirnya."* `[HIPOTESIS]`.
+Line 167 : Matched '100%' -> 2. **Kewajiban Pengesahan Manusia (*Mandatory Human Attestation*):** Portofolio keahlian siswa tidak dapat dipublikasikan ke radar industri sebelum disetujui dan ditandatangani secara digital oleh guru kejuruan atau asesor LSP berwenang. Hak veto dan penyesuaian skor rubrik berada 100% di tangan pengajar manusia.
+Line 450 : Matched '100%' -> - **Bilik Bengkel Berdinding Seng (Sinyal Lemah):** Di banyak bengkel SMK berkonstruksi atap seng gelombang tebal, sinyal seluler mengalami atenuasi hingga $-115\text{ dBm}$. Sistem mengimplementasikan **PWA Background Sync**: perekaman video dan sampling 15 frame dilakukan 100% luring (*offline-first*). Payload disimpan di IndexedDB lokal gawai siswa, dan sinkronisasi transmisi otomatis berjalan ketika siswa melangkah keluar bilik ke area terbuka sekolah yang memiliki sinyal stabil.
+Line 643 : Matched '\bnol\b' -> - [x] **Butir 2: Nol Skor Penilaian Diri Sendiri:** Tidak ada klaim fiktif seperti *"meraih nilai 98/100"* atau *"pasti menjadi juara 1 Hackvidia"*.
+Line 644 : Matched '100%' -> - [x] **Butir 3: Nol Klaim Superlatif:** Tidak ada kata-kata *"100% akurat"*, *"nol kesalahan"*, *"satu-satunya di dunia"*, atau *"solusi tanpa kelemahan"*.
+Line 644 : Matched '\bnol\b' -> - [x] **Butir 3: Nol Klaim Superlatif:** Tidak ada kata-kata *"100% akurat"*, *"nol kesalahan"*, *"satu-satunya di dunia"*, atau *"solusi tanpa kelemahan"*.
+Line 644 : Matched '100%\s+akurat' -> - [x] **Butir 3: Nol Klaim Superlatif:** Tidak ada kata-kata *"100% akurat"*, *"nol kesalahan"*, *"satu-satunya di dunia"*, atau *"solusi tanpa kelemahan"*.
+
+--- 3. EPISTEMIC LABELS COUNT ---
+TERVERIFIKASI : 22
+ASUMSI : 7
+TARGET : 16
+HIPOTESIS : 13
+BELUM DIUJI : 0
+SIMULASI : 0
+
+--- 4. STATISTICAL CLAIMS SCAN IN BAB 2 (Latar Belakang) ---
+
+================================================================================
+FILE: plan_inclusive_access_suarawarga_iter1.md
+================================================================================
+Total lines: 679
+
+--- 1. CHECK FOR FAKE SCORES ---
+Line 666 : Matched '\b\d{2,3}\s*/\s*100\b' -> - [x] **Butir 2: Nol Skor Penilaian Diri Sendiri:** Tidak ada klaim fiktif seperti *"meraih nilai 99/100"* atau *"pasti memenangkan juara pertama Hackvidia"*.
+
+--- 2. CHECK FOR SUPERLATIVES ---
+Line 9 : Matched '\bnol\b' -> **Standar Kepatuhan:** `AGENT.md` (Pedoman Anti-Halusinasi, Nol Superlatif, Transparansi COGS, Kepatuhan Mutlak UU PDP No. 27/2022)
+Line 108 : Matched '100%' -> - **Kondisi Literasi & Perangkat:** Mampu mengeja kata-kata sederhana, namun tidak memahami bahasa hukum perundang-undangan. Menggunakan smartphone Android keluarga berlayar retak (RAM 2 GB, koneksi 3G/4G tidak stabil). Komunikasi harian 100% menggunakan Basa Sunda loma dan lemes.
+Line 111 : Matched 'luar biasa' -> - Bingung luar biasa ketika disodori *"Surat Pernyataan Penguasaan Fisik Bidang Tanah (Sporadik)"* dan dokumen batas sempadan. Ia takut salah menandatangani berkas yang berakibat tanahnya diserobot pihak lain.
+Line 118 : Matched 'mutakhir' -> - Setiap periode pemutakhiran Data Terpadu Kesejahteraan Sosial (DTKS) atau pendaftaran bantuan sosial, puluhan lansia datang ke rumahnya minta diisikan berkasnya satu per satu.
+Line 169 : Matched '\bzero\b' -> 1. **Penghapusan Total Pembatas Membaca (*Zero Reading Barrier*):** Warga tidak pernah diwajibkan membaca teks atau mengetik pada keyboard layar sentuh. Seluruh instruksi, klarifikasi, dan umpan balik dialirkan melalui modalitas suara lisan dialek lokal (*speech-in, speech-out*).
+Line 361 : Matched '\bnol\b' -> 1. **Penegakan Nol Rupiah Mutlak (Pasal 79A UU No. 24 Tahun 2013):**
+Line 362 : Matched '\bnol\b' -> Apabila warga menanyakan: *"Pinten nggih bayar damel KTP anyar?"*, modul deterministik **mengunci nilai tarif pada angka 0 (Nol Rupiah)** secara mutlak. AI dilarang memperkirakan biaya tipikal calo atau menyebutkan nominal pungutan apa pun `[ATURAN HUKUM DETERMINISTIK]`.
+Line 382 : Matched '\bzero\b' -> Pelanggaran terhadap kerahasiaan data pribadi spesifik ini diancam sanksi administratif dan pidana denda hingga miliaran rupiah. Oleh karena itu, SuaraWarga AI mengadopsi prinsip arsitektur **Zero-Cloud-Storage of Specific Personal Data**.
+Line 404 : Matched '\bzero\b' -> | TAHAP 3: TRANSMISI KE MODEL API PIHAK KETIGA (ZERO PII SENT TO LLM)                                  |
+Line 409 : Matched '\bzero\b' -> | TAHAP 4: RETENSI PENYIMPANAN & PENGHAPUSAN MEMORI (ZERO CLOUD STORAGE POLICY)                        |
+Line 455 : Matched '100%' -> - Dengan pendekatan ini, panduan pengisian formulir tetap dapat beroperasi 100% tanpa sambungan internet sama sekali `[TARGET FEASIBILITY]`.
+Line 510 : Matched '100%' -> Karena sasaran solusi ini adalah warga miskin dan lansia buta huruf, **layanan ini 100% GRATIS tanpa biaya bagi masyarakat pengguna akhir**. Keberlanjutan finansial bertumpu pada skema institusional:
+Line 655 : Matched '\bzero\b' -> | **Aksesibilitas bagi Buta Huruf** | Dilayani manual namun rentan diperas dan ditipu | Gagal total (wajib membaca teks & instruksi biometrik) | Gagal total (wajib mengetik dan membaca teks layar HP) | **Sempurna Berbasis Suara Lisan (Zero Reading Barrier)** |
+Line 655 : Matched 'sempurna' -> | **Aksesibilitas bagi Buta Huruf** | Dilayani manual namun rentan diperas dan ditipu | Gagal total (wajib membaca teks & instruksi biometrik) | Gagal total (wajib mengetik dan membaca teks layar HP) | **Sempurna Berbasis Suara Lisan (Zero Reading Barrier)** |
+Line 657 : Matched '100%' -> | **Biaya bagi Masyarakat Miskin** | Sangat mahal (Rp 150.000 – Rp 1.500.000 per berkas) | Gratis (namun butuh HP pintar spesifikasi tinggi) | Gratis atau bayar kuota token | **100% Gratis bagi Warga (Didanai Dana Desa & CSR)** |
+Line 658 : Matched '\bzero\b' -> | **Pelindungan Privasi Data (UU PDP)**| Fatal: Dokumen asli & fotokopi tercecer tanpa kontrol | Terpusat di server pemerintah | Buruk: Rekaman suara & teks dikirim mentah ke cloud asing | **Zero Cloud Storage: On-Device Canvas Redaction NIK/KK** |
+Line 666 : Matched '\bnol\b' -> - [x] **Butir 2: Nol Skor Penilaian Diri Sendiri:** Tidak ada klaim fiktif seperti *"meraih nilai 99/100"* atau *"pasti memenangkan juara pertama Hackvidia"*.
+Line 667 : Matched '100%' -> - [x] **Butir 3: Nol Klaim Superlatif:** Tidak ada klaim absolut seperti *"100% bebas salah"*, *"nol kegagalan"*, *"pertama dan satu-satunya di dunia"*, atau *"sistem sempurna tanpa risiko"*.
+Line 667 : Matched '\bnol\b' -> - [x] **Butir 3: Nol Klaim Superlatif:** Tidak ada klaim absolut seperti *"100% bebas salah"*, *"nol kegagalan"*, *"pertama dan satu-satunya di dunia"*, atau *"sistem sempurna tanpa risiko"*.
+Line 667 : Matched 'tanpa risiko' -> - [x] **Butir 3: Nol Klaim Superlatif:** Tidak ada klaim absolut seperti *"100% bebas salah"*, *"nol kegagalan"*, *"pertama dan satu-satunya di dunia"*, atau *"sistem sempurna tanpa risiko"*.
+Line 667 : Matched 'sempurna' -> - [x] **Butir 3: Nol Klaim Superlatif:** Tidak ada klaim absolut seperti *"100% bebas salah"*, *"nol kegagalan"*, *"pertama dan satu-satunya di dunia"*, atau *"sistem sempurna tanpa risiko"*.
+Line 671 : Matched '\bzero\b' -> - [x] **Butir 7: Penelusuran Aliran Data Riil (UU PDP No. 27/2022):** Membuktikan protokol redaksi lokal on-device pada canvas peramban (penyensoran kotak NIK/KK sebelum transmisi), regex suara lokal, dan kebijakan Zero Cloud Storage (TTL fana 60 detik).
+
+--- 3. EPISTEMIC LABELS COUNT ---
+TERVERIFIKASI : 15
+ASUMSI : 6
+TARGET : 16
+HIPOTESIS : 14
+BELUM DIUJI : 0
+SIMULASI : 0
+
+--- 4. STATISTICAL CLAIMS SCAN IN BAB 2 (Latar Belakang) ---
+Line 108 : [Label:False, Cite:True] -> - **Kondisi Literasi & Perangkat:** Mampu mengeja kata-kata sederhana, namun tidak memahami bahasa hukum perundang-undangan. Menggunakan smartphone Android keluarga berlayar retak (RAM 2 GB, koneksi 3G/4G tidak stabil). Komunikasi harian 100% menggunakan Basa Sunda loma dan lemes.

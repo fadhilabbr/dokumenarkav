@@ -1,0 +1,106 @@
+{
+  "res1": {
+    "nsVisualStats": {
+      "mean": 7011,
+      "p50": 6997,
+      "p90": 8265,
+      "p95": 8412,
+      "max": 8807
+    },
+    "nsTotalStats": {
+      "mean": 10424,
+      "p50": 10431,
+      "p90": 11961,
+      "p95": 12425,
+      "max": 12984
+    },
+    "nsSilenceStats": {
+      "mean": 1959,
+      "p50": 1957,
+      "p90": 2153,
+      "p95": 2205,
+      "max": 2327
+    },
+    "sCardStats": {
+      "mean": 6862,
+      "p50": 6863,
+      "p90": 8107,
+      "p95": 8259,
+      "max": 8641
+    }
+  },
+  "res2": [
+    {
+      "test": "Partial Hand Occlusion (1 Hand Detected instead of 2)",
+      "severity": "HIGH",
+      "symptom": "Missing 21 landmarks produces 63 null/NaN features if naive flattening used; classifier feature shape mismatch unless explicit zero-padding or multi-hand mask is implemented."
+    },
+    {
+      "test": "No Hands in Frame (Resting Hands / Non-Signing)",
+      "severity": "CRITICAL",
+      "symptom": "All hand landmarks null. If classifier is fed zeroed tensor without VAD-style Gesture Activity Detection (GAD), classifier outputs spurious low-confidence predictions or triggers false disambiguation modals."
+    },
+    {
+      "test": "Confidence Score Deadzone (< 0.60)",
+      "severity": "HIGH",
+      "symptom": "plan.md does not specify threshold suppression for confidence < 0.60. Without an explicit 'NO_GESTURE' suppression threshold, background noise or hand scratching triggers false disambiguation prompts."
+    },
+    {
+      "test": "Stage Lighting & Fast Motion Blur",
+      "severity": "MEDIUM",
+      "symptom": "MediaPipe landmark confidence drops drastically under < 50 lux stage lighting or rapid hand movement (> 1.5 m/s). Plan wireframe Layar 2 has a static 'Pencahayaan: Optimal (98%)' badge, but lacks dynamic luminance calculation logic (e.g. grayscale frame mean RGB < 60)."
+    }
+  ],
+  "res3": {
+    "stageFreezeDefaultSec": 30,
+    "stageFreezeBreakerSec": 1.5,
+    "edgeTtsIsOffline": false
+  },
+  "res4": {
+    "hackerAvailHours": 14,
+    "totalHackerHours": 23,
+    "overloadPercentage": 64,
+    "hackerTasks": [
+      {
+        "task": "FastAPI Backend Boilerplate & Pydantic Schemas",
+        "estHours": 1.5
+      },
+      {
+        "task": "MediaPipe WASM Integration & Landmark Pipeline",
+        "estHours": 3
+      },
+      {
+        "task": "Data Collection / Feature Normalization for 25 gestures",
+        "estHours": 3.5
+      },
+      {
+        "task": "Spatial-Temporal ONNX Classifier integration",
+        "estHours": 2.5
+      },
+      {
+        "task": "Whisper STT Integration (Cloud + Faster-Whisper Fallback)",
+        "estHours": 2.5
+      },
+      {
+        "task": "GPT-4o-mini Pydantic Structured Output Pipeline",
+        "estHours": 1.5
+      },
+      {
+        "task": "Ollama Qwen 2.5 3B local installation & fallback logic",
+        "estHours": 2.5
+      },
+      {
+        "task": "Edge-TTS audio streaming setup",
+        "estHours": 1.5
+      },
+      {
+        "task": "SQLite local response cache & failover switch",
+        "estHours": 1.5
+      },
+      {
+        "task": "End-to-End integration testing & debug",
+        "estHours": 3
+      }
+    ]
+  }
+}

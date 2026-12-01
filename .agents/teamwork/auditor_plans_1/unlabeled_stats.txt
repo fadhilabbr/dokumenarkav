@@ -1,0 +1,58 @@
+﻿
+================================================================================
+FILE: plan_community_impact_pasarlokal_iter1.md
+================================================================================
+Line 64 [NO_LABEL]: - Tengkulak memotong harga 30% berdalih "cabai bintik"
+Line 96 [NO_LABEL]: - **Deterministic Market Stabilization Engine:** Mesin kalkulasi harga matematis non-LLM yang menyinkronkan data acuan grosir Pasar Induk (PIHPS BI / SP2KP Kemendag) dengan marjin keuntungan eceran wajar (12%–18%), mengunci kepastian harga tanpa risiko halusinasi angka.
+Line 123 [NO_LABEL]: - Selalu berada di posisi tawar yang lemah: tengkulak memotong timbangan dan mendiskon harga sebesar 25%–30% secara sepihak dengan dalih "kualitas cabai banyak bintik antraknosa dan tidak seragam".
+Line 134 [NO_LABEL]: | **Fase 2: Sortir & Penilaian Mutu (05.00 - 06.30 WIB)** | Pedagang menyortir cabai secara manual dengan tangan; sering terlewat cabai yang mulai berjamur di dasar keranjang, menulari cabai sehat lainnya. | Pedagang memotret keranjang cabai lapak. CV Edge mendeteksi bintik busuk, mengukur rasio kematangan, dan mengelompokkan Grade A (80%), B (15%), C (5%). | Deteksi dini pembusukan silang (*cross-contamination*); segregasi komoditas bermutu tinggi dari komoditas rentan rusak. |
+Line 135 [NO_LABEL]: | **Fase 3: Penetapan Harga Eceran (07.00 - 11.00 WIB)** | Menetapkan harga eceran kaku atau meniru harga lapak tetangga tanpa memperhitungkan potensi susut dan volume barang yang belum laku. | Mesin deterministik merekomendasikan harga jual: Grade A Rp 60.000/kg (margin 15%), Grade B Rp 48.000/kg (paket hemat kilat). | Kepastian laba operasional; pembeli berpenghasilan rendah mendapatkan alternatif Grade B yang masih layak konsumsi dengan harga murah. |
+Line 179 [NO_LABEL]: │   Sunda, Jawa, pasar     │   Grade A/B/C            │   wajar (12% - 18%)     │   paket hemat     │
+Line 188 [NO_LABEL]: 1. **Bukan Chatbot Teks Biasa:** Kami tidak memaksa pedagang mengetik perintah panjang ke dalam antarmuka obrolan teks. Interaksi dirancang 100% *Voice-First* dan *Visual-First*.
+Line 341 [NO_LABEL]: - $D_B$: Faktor penyesuaian mutu Grade B sebesar **0,20** (diskon wajar 20% agar laku sebelum sore).
+Line 365 [NO_LABEL]: assert abs((grade_a_pct + grade_b_pct + grade_c_pct) - 100.0) < 1.0, "Total persentase harus 100%"
+Line 383 [NO_LABEL]: discount_pct = 20  # Diskon 20% untuk paket cuci lapak
+Line 451 [NO_LABEL]: │   {pasar_id: "BDG-03", komoditas: "cabai_rawit", grade_a: 82%, ts: 2026-11-13T04:30Z}  │
+Line 547 [NO_LABEL]: *Kesimpulan:* Bisnis memiliki struktur margin kotor riil yang sangat sehat dan berkelanjutan di angka **47,96%** tanpa perlu melakukan manipulasi perhitungan biaya.
+Line 603 [NO_LABEL]: - **Menit 0.00 – 1.00 (Empati Masalah Akar Rumput):** Presenter membawa keranjang cabai lapak nyata dan menceritakan tragedi susut 62,8% hortikultura serta tangan basah Pak Slamet di los pasar becek.
+Line 605 [NO_LABEL]: - **Menit 2.16 – 3.30 (Hero Demo 2: Computer Vision Spoilage Grading):** Tim mengarahkan kamera ke keranjang cabai di meja. Sistem menampilkan visualisasi bounding box bintik busuk antraknosa, menghitung Grade A (80%) dan Grade B (20%), serta memicu rekomendasi diskon obral cepat non-LLM.
+Line 607 [NO_LABEL]: - **Menit 4.16 – 5.00 (Transparansi Unit Economics & Penutup):** Menampilkan dasbor margin kotor riil 47,96% dan menegaskan komitmen penyelamatan pangan lokal Indonesia.
+Line 614 [NO_LABEL]: | **Jam 00.00 – 04.00** | *Fondasi Skema & Data Seed* | • Setup FastAPI, Next.js PWA scaffold, dan Pydantic v2 schemas.<br>• Ingest seed data harga resmi PIHPS BI Jawa Barat ke SQLite lokal. | Pengujian unit test validasi Pydantic: 100% request invalid tertolak otomatis. |
+Line 617 [NO_LABEL]: | **Jam 12.00 – 16.00** | *Mesin Deterministik Non-LLM* | • Implementasi `DeterministicMarketPricingEngine` & formula marjin 15%.<br>• Integrasi logika time-decay clearance jam 11.00 siang. | Uji batas ekstrem harga (zero division guard, negative wholesale guard). |
+Line 651 [NO_LABEL]: Oklusi > 40%? ───┴─── Oklusi <= 40%
+Line 666 [NO_LABEL]: | **Cabai Bertumpuk Parah di Keranjang Dalam** | Cabai busuk tertimbun di kedalaman 40 cm di dasar keranjang bambu | Model hanya memindai 10% permukaan atas dan menyatakan keranjang 100% Grade A | Sistem selalu mencantumkan klausul keselamatan: *"Inspeksi hanya mencakup lapisan permukaan atas. Lakukan pengadukan acak (sampling) 3 titik wadah sebelum transaksi."* | Sortir fisik dengan menumpahkan sebagian muatan ke tampah bambu datar. |
+Line 680 [NO_LABEL]: | **Penetapan Harga Lapak** | Tidak ada rekomendasi harga eceran tingkat los pasar. | Harga ditentukan sepihak oleh korporasi ritel. | Harga spekulatif yang menekan petani demi marjin calo tinggi. | **Formula deterministik transparan: Margin eceran wajar (15%) + mutu riil.** |
+
+================================================================================
+FILE: plan_health_wellbeing_pandugula_iter1.md
+================================================================================
+Line 97 [NO_LABEL]: - **Deterministic TKPI Glycemic Engine (Strict Non-LLM):** Perhitungan karbohidrat dan beban glikemik (GL) dieksekusi 100% oleh mesin matematika deterministik berbasis basis data resmi TKPI Kemenkes 2020 tanpa campur tangan model bahasa yang rentan berhalusinasi angka.
+Line 111 [NO_LABEL]: - **Kondisi Ekonomi:** Pendapatan harian tidak menentu berkisar Rp 120.000 hingga Rp 170.000 (bersih Rp 3,5–4,5 juta/bulan), menanggung istri dan 2 orang anak sekolah.
+Line 512 [NO_LABEL]: *Kesimpulan:* PanduGula AI mempertahankan margin kotor operasional yang sangat sehat di angka **73,60%** dengan struktur pembiayaan yang sepenuhnya realistis dan berintegritas.
+Line 566 [NO_LABEL]: - **Menit 0.00 – 1.00 (Empati Masalah Akar Rumput):** Presenter menunjukkan piring warteg nyata di hadapan juri dan memaparkan tragedi 81,2% diabetes tersembunyi serta kegagalan diet impor mahal.
+Line 570 [NO_LABEL]: - **Menit 4.01 – 5.00 (Transparansi Unit Economics & Penutup):** Menampilkan rincian COGS riil Rp 5.016,36/bulan dan margin kotor operasional 73,60%, menutup dengan visi pencegahan amputasi dan gagal ginjal bagi jutaan pekerja Indonesia.
+Line 576 [NO_LABEL]: | **Jam 00.00 – 04.00** | *Fondasi Skema & Database Gizi* | • Setup FastAPI, Next.js PWA scaffold, Pydantic v2 schemas.<br>• Ekstraksi dan ingest data resmi TKPI Kemenkes 2020 ke SQLite. | Pengujian unit test validasi Pydantic: verifikasi nilai karbohidrat 100% konsisten. |
+Line 614 [NO_LABEL]: Silau > 30%? ────┴──── Silau <= 30%
+Line 637 [NO_LABEL]: | **Porsi Nasi Menggunung (Z-Axis Occlusion)** | Kamera 2D memotret dari sudut tegak lurus atas; nasi tampak datar padahal 2 centong munjung | Underestimasi karbohidrat hingga 50%, pasien mengonsumsi glukosa berlebih | Sistem secara otomatis menampilkan slider visual konfirmasi porsi: *"Berapa centong nasi di piring Anda? (Pilihan: 1/2 centong, 1 centong rata, 2 centong munjung)."* | Slider interaktif konfirmasi porsi visual sebelum kalkulasi akhir. |
+Line 649 [NO_LABEL]: | **Relevansi Kuliner Lokal** | Buruk; berbasis makanan Barat (quinoa, kale, salmon). | Baik, namun berupa buku teks tebal yang tidak praktis di warung. | Sangat baik, namun jadwal terbatas dan sulit diakses buruh. | **Sangat Tinggi; 100% dioptimalkan untuk menu warteg & masakan kaki lima.** |
+
+================================================================================
+FILE: plan_learning_growth_terampilvokasi_iter1.md
+================================================================================
+Line 45 [NO_LABEL]: Berdasarkan Laporan Nasional *Tracer Study* Vokasi Tahun 2024 (mencakup lulusan tahun ajaran 2022/2023 dengan tingkat partisipasi penelusuran tamatan sebesar 83,94%), kondisi serapan lulusan SMK menunjukkan tantangan transisi sekolah-ke-kerja (*school-to-work transition*) yang berat:
+Line 72 [NO_LABEL]: |            └────────────────────────► PENGANGGURAN SMK 9,01% ◄───────────────────────────┘           |
+Line 167 [NO_LABEL]: 2. **Kewajiban Pengesahan Manusia (*Mandatory Human Attestation*):** Portofolio keahlian siswa tidak dapat dipublikasikan ke radar industri sebelum disetujui dan ditandatangani secara digital oleh guru kejuruan atau asesor LSP berwenang. Hak veto dan penyesuaian skor rubrik berada 100% di tangan pengajar manusia.
+Line 450 [NO_LABEL]: - **Bilik Bengkel Berdinding Seng (Sinyal Lemah):** Di banyak bengkel SMK berkonstruksi atap seng gelombang tebal, sinyal seluler mengalami atenuasi hingga $-115\text{ dBm}$. Sistem mengimplementasikan **PWA Background Sync**: perekaman video dan sampling 15 frame dilakukan 100% luring (*offline-first*). Payload disimpan di IndexedDB lokal gawai siswa, dan sinkronisasi transmisi otomatis berjalan ketika siswa melangkah keluar bilik ke area terbuka sekolah yang memiliki sinyal stabil.
+Line 509 [NO_LABEL]: - Fitur "Direct Hiring & WhatsApp Unlock": Rp 49.000 per bulan bagi pemilik bengkel untuk membuka kontak langsung tanpa batasan dengan lulusan terverifikasi. Tarif ini 85% lebih hemat dibandingkan biaya posting loker formal di Jobstreet (Rp 350.000) dan langsung menyasar tenaga kerja lokal berdomisili <15 km.
+Line 563 [NO_LABEL]: - **Menit 00.00 – 01.00 (Problem Pitch):** Membuka presentasi dengan menampilkan data resmi BPS Sakernas 2024: pengangguran SMK 9,01% tertinggi di Indonesia. Menjelaskan disonansi CV teks biasa yang tidak dapat membaca kemahiran tangan.
+Line 593 [NO_LABEL]: |                                                ▼ Area Silau Overexposed >85%                         ▼
+
+================================================================================
+FILE: plan_inclusive_access_suarawarga_iter1.md
+================================================================================
+Line 108 [NO_LABEL]: - **Kondisi Literasi & Perangkat:** Mampu mengeja kata-kata sederhana, namun tidak memahami bahasa hukum perundang-undangan. Menggunakan smartphone Android keluarga berlayar retak (RAM 2 GB, koneksi 3G/4G tidak stabil). Komunikasi harian 100% menggunakan Basa Sunda loma dan lemes.
+Line 510 [NO_LABEL]: Karena sasaran solusi ini adalah warga miskin dan lansia buta huruf, **layanan ini 100% GRATIS tanpa biaya bagi masyarakat pengguna akhir**. Keberlanjutan finansial bertumpu pada skema institusional:
+Line 579 [NO_LABEL]: - **Menit 00.00 – 01.00 (Problem Pitch):** Membuka presentasi dengan membentangkan data BPS Susenas 2023: 16,57% lansia Indonesia buta aksara (>5 juta jiwa). Menampilkan kutipan Mbah Sumiati yang hampir diperas calo Rp 300.000 hanya untuk mengurus BPJS katarak.
+Line 583 [NO_LABEL]: - **Menit 04.30 – 05.00 (Unit Economics & Closing):** Menampilkan transparansi biaya AI (hanya Rp 194,95 per sesi) dan potensi penyelamatan Rp 12 juta per desa per bulan dari jerat calo.
+Line 616 [NO_LABEL]: |                                                ▼ Kesesuaian Template < 75%                           ▼
+Line 657 [NO_LABEL]: | **Biaya bagi Masyarakat Miskin** | Sangat mahal (Rp 150.000 – Rp 1.500.000 per berkas) | Gratis (namun butuh HP pintar spesifikasi tinggi) | Gratis atau bayar kuota token | **100% Gratis bagi Warga (Didanai Dana Desa & CSR)** |
