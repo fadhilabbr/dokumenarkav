@@ -16,10 +16,10 @@ Folder ini adalah ruang kerja terpusat untuk solusi terpilih **GerakPulih AI** �
 
 ---
 
-## Ringkasan Angka Kunci (Sumber Tunggal Terverifikasi per `2026-12-02`)
-- **Konteks Empiris:** Prevalensi stroke **8,3 / 1.000 penduduk** usia $\ge 15$ thn `[TERVERIFIKASI: Kemenkes RI SKI, 2023]`; biaya katastropik stroke **Rp 5,81 triliun** (`3,89 juta` kasus) `[TERVERIFIKASI: BPJS Kesehatan, 2024]`; **~16.527 fisioterapis terdaftar** `[TERVERIFIKASI: IFI, Juli 2024]`; **~3.217–3.327 RS** `[TERVERIFIKASI: SIRS Kemenkes, 2024]`; **~2.697 Klinik Utama** `[TERVERIFIKASI: Kemenkes RI]`.
+## Ringkasan Angka Kunci (Sumber Tunggal Terverifikasi per `2026-12-04`)
+- **Konteks Empiris:** Prevalensi stroke **8,3 / 1.000 penduduk** usia $\ge 15$ thn `[TERVERIFIKASI: Kemenkes RI SKI 2023]`; biaya katastropik stroke **Rp 7,2 triliun** (`9,5 juta` kasus, 2025) `[TERVERIFIKASI: Public Expose BPJS Kesehatan 2025 via Kompas.com]`; **>25.000 fisioterapis** `[TERVERIFIKASI: Sekjen IFI via detikHealth, 11 Feb 2026]`; **3.228 RS** (`2.710` RSU + `518` RSK) & **3.549 Klinik Utama** `[TERVERIFIKASI: Profil Kesehatan Indonesia 2024, Kemenkes RI]`.
 - **Regulasi Utama:** **UU PDP No. 27/2022** (Pasal 4(2)a, 26, 34, 46, 53, 56), **UU Kesehatan No. 17/2023**, dan **Kepmenkes No. HK.01.07/MENKES/951/2026** (SaMD/AI-ML-MD, 7 Sept 2026).
-- **Harga & Ekonomi Unit (`Rp 18.392 / USD`):** *Minimum Facility Fee* **`Rp 3.000.000 / klinik / bulan`** (kuota 85 pasien aktif; kelebihan `Rp 35.000/pasien/bln`) `[ASUMSI]`; biaya variabel murni **`Rp 5.257`** (WA IDR) / **`Rp 5.715`** (WA USD) / **`Rp 3.673`** (Mode Nol-WA); impas biaya tetap operasional `Rp 5 juta/bln` pada **2 klinik mitra** (`1,86–1,88` klinik di 60 pasien/klinik); SOM Tahun 1 bertahap (`36` klinik-bulan) = **`Rp 108.000.000`**.
+- **Harga & Ekonomi Unit (JISDOR BI `Rp 18.392 / USD` per `2026-12-01`):** *Minimum Facility Fee* **`Rp 3.000.000 / klinik / bulan`** (kuota 85 pasien aktif; kelebihan `Rp 35.000/pasien/bln`) `[ASUMSI]`; biaya AI opsional (`gpt-transcribe` + `gpt-6-luna`) = **`Rp 920`**; biaya variabel murni **`Rp 5.504`** (WA IDR) / **`Rp 5.962`** (WA USD) / **`Rp 3.920`** (Mode Nol-WA); impas biaya tetap operasional `Rp 5 juta/bln` pada **2 klinik mitra** (`1,87–1,89` klinik di 60 pasien/klinik); SOM Tahun 1 bertahap (`36` klinik-bulan) = **`Rp 108.000.000`**.
 
 ---
 

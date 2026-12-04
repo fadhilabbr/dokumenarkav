@@ -38,9 +38,9 @@ Versi v2 ini menutup seluruh temuan `[CACAT RESIDUAL PASTI]` pada [hw_03_gerakpu
 ## 3. Data Masalah Empiris & Analisis Akar Masalah
 
 ### 3.1 Fakta Terverifikasi & Kesenjangan Lapangan Indonesia
-- **Prevalensi Stroke Nasional:** **8,3 per 1.000 penduduk** pada kelompok usia $\ge 15$ tahun berdasarkan diagnosis dokter (tertinggi di DIY `11,4/1.000`, terendah di Papua Pegunungan `0,9/1.000`) `[TERVERIFIKASI: Kemenkes RI, Survei Kesehatan Indonesia (SKI), 2023]`.
-- **Beban Pembiayaan Katastropik BPJS Kesehatan:** Pembiayaan penyakit stroke mencapai **Rp 5,81 triliun** untuk **3,89 juta kasus** (`3.899.305` kasus) pada 2024—urutan ke-3 terbesar setelah penyakit jantung (`Rp 19,25 triliun`) dan kanker (`Rp 6,48 triliun`) `[TERVERIFIKASI: Public Expose BPJS Kesehatan, 2024]`.
-- **Keterbatasan Rasio Tenaga & Fasilitas:** Indonesia memiliki sekitar **16.527 fisioterapis terdaftar** `[TERVERIFIKASI: Ikatan Fisioterapis Indonesia (IFI), Juli 2024]`, melayani fasilitas kesehatan di seluruh nusantara dengan total sekitar **3.217–3.327 rumah sakit** `[TERVERIFIKASI: Kemenkes RI / SIRS, 2024]` dan sekitar **2.697 Klinik Utama** (sekitar 88%–90% dikelola swasta) `[TERVERIFIKASI: Rekapitulasi Faskes Kemenkes RI]`.
+- **Prevalensi Stroke Nasional:** **8,3 per 1.000 penduduk** pada kelompok usia $\ge 15$ tahun berdasarkan diagnosis dokter (tertinggi di DIY `11,4/1.000`, terendah di Papua Pegunungan `0,9/1.000`) `[TERVERIFIKASI: Kemenkes RI, SKI 2023 dalam Angka]`.
+- **Beban Pembiayaan Katastropik BPJS Kesehatan:** Pembiayaan penyakit stroke pada 2025 mencapai **Rp 7,2 triliun** untuk **9,5 juta kasus**—terbesar keempat setelah jantung, gagal ginjal, dan kanker `[TERVERIFIKASI: Public Expose BPJS Kesehatan 2025 via Kompas.com, 2 Juli 2026]`.
+- **Keterbatasan Rasio Tenaga & Fasilitas:** Menurut pernyataan Sekretaris Jenderal IFI (Februari 2026), terdapat lebih dari **25.000 fisioterapis** di Indonesia `[TERVERIFIKASI: detikHealth, 11 Feb 2026]`, melayani ekosistem **3.228 rumah sakit** (`2.710` RSU + `518` RSK) dan **3.549 Klinik Utama** (dari total `20.693` klinik teregistrasi per Des 2024) `[TERVERIFIKASI: Profil Kesehatan Indonesia 2024, Kemenkes RI]`.
 - **Kesenjangan Rehabilitasi Rumah:** Pemulihan motorik pasca-stroke membutuhkan latihan berulang selama berbulan-bulan, tetapi banyak pasien berhenti latihan atau melakukan kompensasi postur berisiko (*hemiplegic shoulder pain* / nyeri bahu hemiplegia) di rumah karena antrean poli rehab, biaya transportasi/pendamping, serta ketiadaan panduan tempo dan batas sudut saat berlatih hanya berbekal fotokopi gambar atau video YouTube umum `[HIPOTESIS LAPANGAN & ASUMSI KLINIS]`.
 
 ### 3.2 Persona Hipotesis `[PERSONA HIPOTESIS — BELUM DIWAWANCARAI]`
@@ -83,8 +83,8 @@ Versi v2 ini menutup seluruh temuan `[CACAT RESIDUAL PASTI]` pada [hw_03_gerakpu
 ### 5.1 Pemisahan Komponen Probabilistik vs Deterministik
 - **Komponen Probabilistik:**
   1. **`MediaPipe Pose Landmarker`** (WASM/WebGL *on-device*, Apache 2.0, `Rp 0`): mengekstrak 33 titik sendi dari frame kamera lokal (`landmarks` 2D terkalibrasi bidang frontal; `worldLandmarks` 3D tidak dipakai sebagai klaim presisi metrik karena *noise* kedalaman $Z$ monokuler saat pinggul teroklusi).
-  2. **`gpt-4o-mini-transcribe`** (`$0,003 / menit`, `[TERVERIFIKASI per 2026-12-02]`) — **OPSIONAL (default NONAKTIF)** untuk transkripsi catatan keluhan suara pasca-sesi.
-  3. **`gpt-4o-mini`** (`$0,15 / 1M input`, `$0,60 / 1M output`, `[TERVERIFIKASI per 2026-12-01]`) — **OPSIONAL (default NONAKTIF)** untuk merapikan transkrip keluhan suara menjadi log ringkas bagi terapis.
+  2. **`gpt-transcribe`** (`$0,0045 / menit`, `[TERVERIFIKASI per 2026-12-04]`) — **OPSIONAL (default NONAKTIF)** untuk transkripsi catatan keluhan suara pasca-sesi (menggantikan `gpt-4o-mini-transcribe` yang akan dihentikan 26 Feb 2027).
+  3. **`gpt-6-luna`** (`$0,10 / 1M input`, `$0,50 / 1M output`, `[TERVERIFIKASI per 2026-12-04]`) — **OPSIONAL (default NONAKTIF)** untuk merapikan transkrip keluhan suara menjadi log ringkas bagi terapis (menggantikan `gpt-4o-mini` yang akan dihentikan 14 Jan 2027; tidak pernah mengubah resep sudut atau dosis latihan).
 - **Komponen Deterministik:**
   1. *Safety Check-in* pra-sesi & gerbang eksklusi gejala darurat (*BE-FAST* / nyeri dada / pusing).
   2. *Calibration Gate* (cek kemiringan gravitasi `DeviceOrientationEvent`, rasio lebar bahu frontal, *visibility* $\ge 0,65$, serta *IoU/centroid single-person lock* dengan `numPoses = 2`).
@@ -97,7 +97,7 @@ Versi v2 ini menutup seluruh temuan `[CACAT RESIDUAL PASTI]` pada [hw_03_gerakpu
 |---|---|---|---|---|
 | **1. Video Kamera Latihan** | Frame video tubuh pasien | Memori RAM peramban lokal (`MediaPipe Pose WASM`) | Diproses *on-device*; frame langsung dibuang dari RAM, **tidak pernah dikirim ke server** dan tidak direkam ke disk. | **Tidak ada transfer keluar perangkat.** |
 | **2. Log Metrik Progres** | JSON repetisi, tren sudut relatif, skor nyeri 0–10, status *Gate* | `IndexedDB` lokal → Server aplikasi (TLS 1.3, enkripsi *at-rest*) | Hanya angka tren & ID pseudonim pasien; tanpa foto/video; retensi sesuai perjanjian klinik. | Server direncanakan di wilayah Indonesia (bila *cloud* regional luar negeri digunakan, wajib patuh Pasal 56). |
-| **3. Audio Keluhan Pasca-Sesi *(Opsional — Default OFF)*** | Klip suara keluhan pasien/pendamping | Endpoint API OpenAI (`gpt-4o-mini-transcribe` & `gpt-4o-mini`) via TLS | *Consent* terpisah sebelum rekam + peringatan lisan/teks agar tidak menyebut Nama/NIK (mengakui jujur bahwa regex tidak menyaring audio mentah sebelum STT). | **Transfer lintas negara (AS):** wajib memenuhi hierarki **Pasal 56 ayat (2)–(4) UU PDP** (DPA *no-training/zero-retention* + *explicit consent* terpisah). Alternatif nol-transfer: tombol skala nyeri lokal (default). |
+| **3. Audio Keluhan Pasca-Sesi *(Opsional — Default OFF)*** | Klip suara keluhan pasien/pendamping | Endpoint API OpenAI (`gpt-transcribe` & `gpt-6-luna`) via TLS | *Consent* terpisah sebelum rekam + peringatan lisan/teks agar tidak menyebut Nama/NIK (mengakui jujur bahwa regex tidak menyaring audio mentah sebelum STT). | **Transfer lintas negara (AS):** wajib memenuhi hierarki **Pasal 56 ayat (2)–(4) UU PDP** (DPA *no-training/zero-retention* + *explicit consent* terpisah). Alternatif nol-transfer: tombol skala nyeri lokal (default). |
 | **4. Pengingat WhatsApp Utility *(Opsional)*** | Nomor telepon pasien/pendamping/terapis + teks pengingat | WhatsApp Cloud API (Meta Platforms) | Isi pesan **dibatasi ketat pada pengingat netral** (jadwal kontrol / *"ada ringkasan latihan baru di dasbor"*), **tanpa diagnosis atau skor medis**. | **Transfer lintas negara (Meta):** wajib dicantumkan di *consent* terpisah (Pasal 56). Tersedia **Mode Nol-WA** (notifikasi dasbor/email klinik saja). |
 
 - **Tata Kelola UU PDP No. 27/2022 Tambahan (Wajib Sebelum Pilot Pasien Nyata):**
@@ -115,7 +115,7 @@ Versi v2 ini menutup seluruh temuan `[CACAT RESIDUAL PASTI]` pada [hw_03_gerakpu
 |---|---|---|---|---|
 | **A. Pose *On-Device* — Laptop / HP Kelas Menengah (Snapdragon 7xx, WebGL)** | MediaPipe Pose (`25/50 ms`) + *IoU/Calibration Gate* (`2/5 ms`) + kalkulator `atan2` & FSM (`1/3 ms`) | **28 ms** (`~35,7 FPS`) | **58 ms** (`~17,2 FPS`) | Saat *event* klip audio lokal diputar (`<15 ms`), batas atas menjadi `43 ms` p50 / `73 ms` p95. *Cold-start* unduh model `.task` + WASM (`~10–15 MB`) di-cache PWA saat instalasi awal. |
 | **B. Pose *On-Device* — HP Android RAM 2–3 GB (CPU WASM XNNPACK / *Thermal*)** | MediaPipe Pose CPU (`145/320 ms`) + *IoU/Gate* (`5/10 ms`) + `atan2` & FSM (`2/3 ms`) | **152 ms** (`~6,6 FPS`) | **333 ms** (`~3,0 FPS`) | **Wajib diuji nyata sebelum rilis.** Pada 3–7 FPS, *state machine* memakai *time-window smoothing* agar tidak melewatkan puncak gerak lambat, dan beralih otomatis ke Mode Panduan Audio bila FPS turun `<3 FPS` berkepanjangan. |
-| **C. Ringkasan Suara Keluhan Opsional *(Cloud — Default OFF)*** | Unggah audio & jaringan (`400/1.100 ms`) + `gpt-4o-mini-transcribe` (`600/1.400 ms`) + `gpt-4o-mini` (`550/1.200 ms`) + simpan log (`50/150 ms`) | **1.600 ms** | **3.850 ms** | Fallback tombol skala nyeri visual lokal = `~10 ms` (sepenuhnya luring). |
+| **C. Ringkasan Suara Keluhan Opsional *(Cloud — Default OFF)*** | Unggah audio & jaringan (`400/1.100 ms`) + STT `gpt-transcribe` (`600/1.400 ms`) + LLM `gpt-6-luna` (`550/1.200 ms`) + simpan log (`50/150 ms`) | **1.600 ms** | **3.850 ms** | Fallback tombol skala nyeri visual lokal = `~10 ms` (sepenuhnya luring). |
 
 ---
 
@@ -145,15 +145,15 @@ Versi v2 ini menutup seluruh temuan `[CACAT RESIDUAL PASTI]` pada [hw_03_gerakpu
 
 - **Model Pendapatan B2B2C Anti-Kanibalisasi:** Menyasar **klinik fisioterapi swasta, unit rehabilitasi RS swasta, dan layanan *homecare*** sebagai paket ***Post-Discharge / Step-Down Hybrid Maintenance*** untuk pasien fase lanjutan (mengubah pasien yang biasa berhenti setelah bulan ke-1 menjadi pendapatan berulang baru klinik).
 - **Struktur Harga Institusi `[ASUMSI]`:** **`Rp 3.000.000 / klinik / bulan`** mencakup hingga **85 pasien aktif** (setara efektif **`Rp 35.294 / pasien / bulan`** pada utilisasi penuh; tambahan kuota `Rp 35.000 / pasien / bulan`).
-- **Ringkasan Unit Economics (Kurs BI `Rp 18.392 / USD` per `2026-12-01`):**
-  - *Biaya AI Cloud Opsional:* **`Rp 673 / pasien / bulan`** (`$0,0366`: 10 menit STT + 12 ringkasan LLM; video pose = `Rp 0`, audio lokal = `Rp 0`).
+- **Ringkasan Unit Economics (JISDOR BI `Rp 18.392 / USD` per `2026-12-01`):**
+  - *Biaya AI Cloud Opsional:* **`Rp 920 / pasien / bulan`** (`$0,0500`: 10 menit STT `gpt-transcribe` + 12 ringkasan `gpt-6-luna`; video pose = `Rp 0`, audio lokal = `Rp 0`).
   - *Biaya WA Utility (4 pesan netral/bln):* **`Rp 1.584`** (Skenario A: Meta IDR Rate Card `Rp 395,88/pesan`) atau **`Rp 2.042`** (Skenario B: USD BSP `Rp 510,38/pesan`), atau **`Rp 0`** (Mode Nol-WA).
-  - *Biaya Variabel Murni (`AI + WA + Dukungan Ops Rp 3.000`):* **`Rp 5.257`** (Skenario A) atau **`Rp 5.715`** (Skenario B) per pasien/bulan.
-  - *Margin Variabel Kontribusi per Klinik (pada 60 pasien aktif/klinik):* **`Rp 2.684.580 / bulan` (`89,5%`)** untuk Skenario A, atau **`Rp 2.657.100 / bulan` (`88,6%`)** untuk Skenario B.
-  - *Titik Impas Biaya Tetap Operasional (`Rp 5.000.000/bulan` untuk hosting terenkripsi + retainer validator/DPO):* Tercapai pada **2 klinik mitra** (`1,86–1,88` klinik pada utilisasi 60 pasien/klinik).
-  - *COGS Penuh pada Skala ($N \ge 625$ pasien, termasuk alokasi hosting `Rp 2.000` & tata kelola `Rp 6.000`):* **`Rp 13.257`** (Margin Kotor **`62,1%`**, Skenario A) atau **`Rp 13.715`** (Margin Kotor **`60,8%`**, Skenario B). *Margin Biaya AI Saja:* **`98,1%`**.
+  - *Biaya Variabel Murni (`AI + WA + Dukungan Ops Rp 3.000`):* **`Rp 5.504`** (Skenario A) atau **`Rp 5.962`** (Skenario B) per pasien/bulan.
+  - *Margin Variabel Kontribusi per Klinik (pada 60 pasien aktif/klinik):* **`Rp 2.669.760 / bulan` (`89,0%`)** untuk Skenario A, atau **`Rp 2.642.280 / bulan` (`88,1%`)** untuk Skenario B.
+  - *Titik Impas Biaya Tetap Operasional (`Rp 5.000.000/bulan` untuk hosting terenkripsi + retainer validator/DPO):* Tercapai pada **2 klinik mitra** (`1,87–1,89` klinik pada utilisasi 60 pasien/klinik).
+  - *COGS Penuh pada Skala ($N \ge 625$ pasien, termasuk alokasi hosting `Rp 2.000` & tata kelola `Rp 6.000`):* **`Rp 13.504`** (Margin Kotor **`61,4%`**, Skenario A) atau **`Rp 13.962`** (Margin Kotor **`60,1%`**, Skenario B). *Margin Biaya AI Saja:* **`97,4%`**.
 - **Pendanaan Riset Pra-Komersial:** Studi goniometer 30 relawan dan izin etik KEPK/IRB didanai melalui **hibah riset/inkubasi kolaboratif kampus & RS pendidikan**, bukan dibebankan ke arus kas pelanggan awal.
 - **Kejujuran Status Demo 24 Jam ITB:**
   - **LIVE (Luring):** *Safety Check-in* 2 bagian + *Accessible Consent*, *Calibration Gate* frontal (`DeviceOrientationEvent`/sumbu $Y$ + *IoU lock* `numPoses=2`), 2 gerakan duduk aman (*Seated Shoulder Abduction* & *Seated Elbow Flexion–Extension*), klip audio lokal statis, *Auto-Pause* diam $>5$ detik, *Reject-by-Default* saat nyeri/orang masuk/gagal kalibrasi 2×, dan penyimpanan `IndexedDB` + dasbor ringkas terapis lokal.
-  - **LIVE dengan Fallback Luring:** Catatan keluhan suara opsional (`gpt-4o-mini-transcribe` + `gpt-4o-mini`) dengan sakelar transparan *Fallback Tombol Skala Nyeri Lokal* jika Wi-Fi aula putus.
+  - **LIVE dengan Fallback Luring:** Catatan keluhan suara opsional (`gpt-transcribe` + `gpt-6-luna`) dengan sakelar transparan *Fallback Tombol Skala Nyeri Lokal* jika Wi-Fi aula putus.
   - **SIMULASI / ROADMAP:** Pengiriman WhatsApp Utility Meta (disimulasikan di demo), integrasi SIMRS/SATUSEHAT, sertifikasi SaMD Kepmenkes 951/2026, dan uji klinis KEPK/IRB.
