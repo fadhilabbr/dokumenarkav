@@ -25,6 +25,13 @@ Seluruh berkas dalam folder ini difokuskan khusus pada subtema **Health & Wellbe
 
 *(Catatan arsip: dua solusi Health & Wellbeing generasi awal tetap berada di folder `plans/` sebagai referensi komplementer tanpa diubah: [SobatTenang AI](file:///d:/projects_vsssl/ARKAVIDIA/plans/plan_health_wellbeing_sobattenang_iter1.md) untuk PFA psikososial remaja, dan [PanduGula AI](file:///d:/projects_vsssl/ARKAVIDIA/plans/plan_health_wellbeing_pandugula_iter1.md) untuk dekonstruksi indeks glikemik piring warteg).*
 
+### 1.2 Indeks Eksplorasi 15 Ide Baru & Audit Multi-Perspektif
+
+| Berkas | Peran & Cakupan | Tautan Klaster / Perspektif Terkait |
+|---|---|---|
+| [00_katalog_15_ide_baru_hw.md](file:///d:/projects_vsssl/ARKAVIDIA/health_wellbeing/eksplorasi_ide/00_katalog_15_ide_baru_hw.md) | **Katalog Induk 15 Ide Baru (`HW-06`–`HW-20`):** Tabel spesifikasi, unit economics (`Rp 18.392/USD`), matriks kualitatif non-skor, & *shortlist* tahan uji | [01 Kronis & Infeksi (`HW-06`–`HW-10`)](file:///d:/projects_vsssl/ARKAVIDIA/health_wellbeing/eksplorasi_ide/01_ide_kronis_dan_infeksi.md) · [02 Keluarga & Gizi (`HW-11`–`HW-15`)](file:///d:/projects_vsssl/ARKAVIDIA/health_wellbeing/eksplorasi_ide/02_ide_keluarga_dan_gizi.md) · [03 Keselamatan & Faskes (`HW-16`–`HW-20`)](file:///d:/projects_vsssl/ARKAVIDIA/health_wellbeing/eksplorasi_ide/03_ide_keselamatan_dan_faskes.md) |
+| [00_sintesis_audit_5_perspektif.md](file:///d:/projects_vsssl/ARKAVIDIA/health_wellbeing/audit_multi_perspektif/00_sintesis_audit_5_perspektif.md) | **Sintesis Audit 5 Perspektif & Peta *Shortlist* 20 Ide (`HW-01`–`HW-20`):** Verifikasi cacat residual pasca-remediasi, *Rapid Adversarial Screening*, & Top 10 *Killer Q&A* | [01 Klinis](file:///d:/projects_vsssl/ARKAVIDIA/health_wellbeing/audit_multi_perspektif/01_perspektif_klinis_dan_keselamatan.md) · [02 Teknis AI](file:///d:/projects_vsssl/ARKAVIDIA/health_wellbeing/audit_multi_perspektif/02_perspektif_teknis_ai_dan_sistem.md) · [03 Hukum UU PDP](file:///d:/projects_vsssl/ARKAVIDIA/health_wellbeing/audit_multi_perspektif/03_perspektif_hukum_uupdp_dan_etika.md) · [04 Bisnis/JKN](file:///d:/projects_vsssl/ARKAVIDIA/health_wellbeing/audit_multi_perspektif/04_perspektif_bisnis_jkn_dan_lapangan.md) · [05 HCI & Demo 24 Jam](file:///d:/projects_vsssl/ARKAVIDIA/health_wellbeing/audit_multi_perspektif/05_perspektif_hci_ux_dan_demo24jam.md) |
+
 ---
 
 ## 2. Paradigma HCAI & 7 Pagar Keselamatan Klinis (`AGENT.md` Seksi 8)

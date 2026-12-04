@@ -1,0 +1,29 @@
+# FOLDER KERJA RESMI — GERAKPULIH AI (`HW-03`)
+## Hackvidia 11.0 (Arkavidia — HMIF STEI ITB) | Subtema: *Health & Wellbeing*
+
+Folder ini adalah ruang kerja terpusat untuk solusi terpilih **GerakPulih AI** — *Pendamping Latihan Fisioterapi Duduk di Rumah Pasca-Stroke & Cedera Sendi Berbasis Pose On-Device dengan Batas Keamanan Terapis*. Seluruh dokumen di folder ini telah diremediasi berdasarkan [Sintesis Audit 5 Perspektif](file:///d:/projects_vsssl/ARKAVIDIA/health_wellbeing/audit_multi_perspektif/00_sintesis_audit_5_perspektif.md) dan diselaraskan dengan [AGENT.md](file:///d:/projects_vsssl/ARKAVIDIA/AGENT.md).
+
+---
+
+## Indeks Dokumen
+
+| Berkas | Fungsi Utama | Keterangan |
+|---|---|---|
+| [00_master_spec_gerakpulih_ai.md](file:///d:/projects_vsssl/ARKAVIDIA/gerakpulih_ai/00_master_spec_gerakpulih_ai.md) | **Single Source of Truth (v2)** | Spesifikasi induk final pasca-audit 5 perspektif: protokol klinis, geometri CV bidang frontal & gravitasi, *Data Flow Trace* 4 jalur (UU PDP No. 27/2022 & SaMD Kepmenkes 951/2026), profil latensi, & mode kegagalan. |
+| [01_bahan_proposal_gerakpulih_ai.md](file:///d:/projects_vsssl/ARKAVIDIA/gerakpulih_ai/01_bahan_proposal_gerakpulih_ai.md) | **Bahan Referensi Proposal & Bank Q&A** | Kisi-kisi naskah per halaman, matriks perbandingan demo 24 jam, dan Bank Q&A Juri untuk persiapan presentasi/video. |
+| [02_bmc_dan_unit_economics.md](file:///d:/projects_vsssl/ARKAVIDIA/gerakpulih_ai/02_bmc_dan_unit_economics.md) | **BMC, TAM/SAM/SOM & Finansial** | Kanvas 9 blok Business Model Canvas siap salin 1 halaman, *Value Proposition Canvas* 2 sisi, metodologi TAM/SAM/SOM berbasis fasilitas Kemenkes/SIRS, unit economics terverifikasi (`Rp 18.392/USD`), analisis titik impas 2 klinik, proyeksi arus kas Tahun 1 bertahap, & versi ringkas *Lean Canvas*. |
+| [03_proposal_gerakpulih_ai_hackvidia.md](file:///d:/projects_vsssl/ARKAVIDIA/gerakpulih_ai/03_proposal_gerakpulih_ai_hackvidia.md) | **Draf Proposal Resmi Hackvidia 11.0** | Naskah proposal Markdown terstruktur sesuai *Guidebook Hackvidia 11.0* (Cover, Bab 1–7, Daftar Pustaka, dan Lampiran 6 *Wireframe Low-Fidelity*), siap ekspor ke `<Nama Tim>_Proposal.pdf` (A4, Times New Roman 12pt, 1.5 spasi, margin 1 inci, maks. 10 halaman teks). |
+
+---
+
+## Ringkasan Angka Kunci (Sumber Tunggal Terverifikasi per `2026-12-02`)
+- **Konteks Empiris:** Prevalensi stroke **8,3 / 1.000 penduduk** usia $\ge 15$ thn `[TERVERIFIKASI: Kemenkes RI SKI, 2023]`; biaya katastropik stroke **Rp 5,81 triliun** (`3,89 juta` kasus) `[TERVERIFIKASI: BPJS Kesehatan, 2024]`; **~16.527 fisioterapis terdaftar** `[TERVERIFIKASI: IFI, Juli 2024]`; **~3.217–3.327 RS** `[TERVERIFIKASI: SIRS Kemenkes, 2024]`; **~2.697 Klinik Utama** `[TERVERIFIKASI: Kemenkes RI]`.
+- **Regulasi Utama:** **UU PDP No. 27/2022** (Pasal 4(2)a, 26, 34, 46, 53, 56), **UU Kesehatan No. 17/2023**, dan **Kepmenkes No. HK.01.07/MENKES/951/2026** (SaMD/AI-ML-MD, 7 Sept 2026).
+- **Harga & Ekonomi Unit (`Rp 18.392 / USD`):** *Minimum Facility Fee* **`Rp 3.000.000 / klinik / bulan`** (kuota 85 pasien aktif; kelebihan `Rp 35.000/pasien/bln`) `[ASUMSI]`; biaya variabel murni **`Rp 5.257`** (WA IDR) / **`Rp 5.715`** (WA USD) / **`Rp 3.673`** (Mode Nol-WA); impas biaya tetap operasional `Rp 5 juta/bln` pada **2 klinik mitra** (`1,86–1,88` klinik di 60 pasien/klinik); SOM Tahun 1 bertahap (`36` klinik-bulan) = **`Rp 108.000.000`**.
+
+---
+
+## Langkah Selanjutnya (Opsional Setelah Proposal & BMC Disetujui)
+1. **Validasi Lapangan Cepat:** Wawancara minimal 2 fisioterapis klinik swasta/*homecare* + 5 keluarga pasien untuk menguji WTP `Rp 3 juta/klinik/bln` & paket *post-discharge* `Rp 100rb/bln`.
+2. **Pembuatan 6 Wireframe & Skrip Video Pitch 5 Menit** untuk kelengkapan *submission* Preliminary.
+3. **Scaffolding & Uji Prototipe MVP Web App (`MediaPipe Pose Landmarker WASM`)** pada laptop & HP Android RAM 3 GB nyata.
