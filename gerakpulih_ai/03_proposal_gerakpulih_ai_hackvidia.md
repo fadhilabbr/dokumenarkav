@@ -1,3 +1,11 @@
+<!--
+PETUNJUK EKSPOR PDF (Sesuai Guidebook Hackvidia 11.0 Hal. 10-11):
+1. Hapus blok komentar ini sebelum konversi ke PDF.
+2. Pengaturan dokumen: Kertas A4, Font Times New Roman 12pt, Line Spacing 1.5, Margin 1 inci (2,54 cm) di seluruh sisi.
+3. Ganti placeholder [Isi Nama Tim], [Isi Nama Perguruan Tinggi], anggota tim, dan tautan video YouTube Unlisted.
+4. Batas panjang: Maksimal 10 halaman teks (Bab 1 s.d. Daftar Pustaka), DI LUAR Halaman Sampul (Cover) dan Lampiran Desain Antarmuka/Wireframe.
+5. Nama berkas pengumpulan: <Nama Tim>_Proposal.pdf (Batas akhir: 6 Desember 2026, 23.59 WIB).
+-->
 
 # HALAMAN SAMPUL (COVER)
 
@@ -30,13 +38,13 @@ Bandung, Desember 2026
 
 # BAB 1 — ABSTRAKSI / RINGKASAN EKSEKUTIF
 
-Pemulihan fungsi motorik pasca-stroke dan cedera sendi ekstremitas atas menuntut latihan berulang secara konsisten selama berbulan-bulan. Di Indonesia, prevalensi stroke nasional mencapai **8,3 per 1.000 penduduk** usia $\ge 15$ tahun berdasarkan diagnosis dokter [1], dengan pembiayaan katastropik BPJS Kesehatan sebesar **Rp 7,2 triliun** untuk **9,5 juta kasus** pada tahun 2025 [2]. Meskipun Ikatan Fisioterapis Indonesia (IFI) mencatat telah ada lebih dari **25.000 fisioterapis** yang tersebar di Indonesia [3], sebagai hipotesis masalah yang akan divalidasi pada tahap riset lapangan, keterbatasan kuota poli rehabilitasi medik, biaya transportasi, dan kesibukan pendamping keluarga diduga membuat banyak pasien menghentikan latihan mandiri setelah bulan pertama terapi intensif, atau berlatih hanya bermodalkan fotokopi gambar maupun video daring umum tanpa kontrol tempo dan batas sudut aman.
+Pemulihan fungsi motorik pascastroke dan cedera sendi ekstremitas atas membutuhkan rehabilitasi rutin dalam jangka panjang. Di Indonesia, prevalensi stroke mencapai 8,3 per 1.000 penduduk berusia ≥15 tahun [1], dengan pembiayaan BPJS Kesehatan sebesar Rp7,2 triliun untuk 9,5 juta kasus pada 2025 [2]. Meskipun terdapat lebih dari 25.000 fisioterapis di Indonesia [3], keberlanjutan rehabilitasi masih berpotensi terkendala oleh keterbatasan layanan, biaya transportasi, dan waktu pendamping keluarga. Sebagai hipotesis yang perlu divalidasi melalui riset lapangan, kendala tersebut dapat menyebabkan pasien menghentikan latihan mandiri atau berlatih tanpa pengawasan gerakan dan batas sudut yang aman.
 
-Untuk menjawab tantangan tersebut, kami merancang **GerakPulih AI**, aplikasi pendamping latihan fisioterapi duduk di rumah berbasis *Progressive Web App* (PWA) dengan pelacakan pose *on-device* yang menempatkan fisioterapis manusia sebagai pemegang kendali klinis (*Therapist-in-the-Loop*). Mengadopsi kerangka *Supertool* pada *Human-Centered AI* (HCAI) [4], fisioterapis terlebih dahulu menyaring kontraindikasi klinis—seperti subluksasi bahu [5], tingkat spastisitas memakai *Modified Ashworth Scale* (MAS) [6], dan keseimbangan duduk—lalu mengunci resep maksimal dua gerakan duduk bidang frontal berisiko rendah beserta rentang sudut aman individu (`45°–85°`). Di rumah, peramban pasien mengekstrak 33 titik sendi secara lokal melalui `MediaPipe Pose Landmarker` (WASM) [7] tanpa mengirim maupun menyimpan video ke server, memvalidasi posisi kamera via data orientasi perangkat (`DeviceOrientationEvent`) [8] dan pelacakan *IoU*, memandu tempo lambat dengan klip audio lokal statis luring, serta menjeda sesi otomatis (*Auto-Pause* / *Reject-by-Default*) saat terdeteksi nyeri, gangguan duduk, atau orang lain melintas.
+Untuk mengatasi permasalahan tersebut, dikembangkan **GerakPulih AI**, aplikasi pendamping fisioterapi duduk di rumah berbasis Progressive Web App (PWA) dengan teknologi *on-device pose tracking*. Mengusung pendekatan *Therapist-in-the-Loop* dan *Human-Centered AI* (HCAI) [4], aplikasi menempatkan fisioterapis sebagai pengendali keputusan klinis. Fisioterapis terlebih dahulu mengevaluasi kondisi pasien, termasuk risiko subluksasi bahu [5], spastisitas menggunakan *Modified Ashworth Scale* (MAS) [6], dan keseimbangan duduk, sebelum menetapkan maksimal dua gerakan beserta rentang sudut aman individual (45°–85°). Saat latihan, MediaPipe Pose Landmarker berbasis WASM mendeteksi 33 titik sendi secara lokal tanpa mengirim video ke server [7]. Sistem juga memvalidasi posisi kamera menggunakan *DeviceOrientationEvent* [8] dan IoU, menyediakan panduan tempo audio luring, serta menjeda latihan otomatis ketika terdeteksi indikasi nyeri atau gangguan selama sesi.
 
-GerakPulih AI menegaskan bahwa sistem **bukan alat diagnosis medis**, **bukan pengganti dokter Sp.KFR maupun fisioterapis ber-STR**, dan **bukan pengganti goniometer klinis**, serta dirancang selaras dengan UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) [9] dan Kepmenkes No. HK.01.07/MENKES/951/2026 tentang *Software as a Medical Device* (SaMD) [10]. Dari sisi bisnis, skema B2B2C *Minimum Facility Fee* dengan asumsi tarif **`Rp 3.000.000 / klinik / bulan`** (kuota hingga 85 pasien aktif) diposisikan sebagai layanan ***Post-Discharge / Step-Down Hybrid Maintenance*** agar klinik swasta dan *homecare* memperoleh pendapatan berulang baru dari pasien fase lanjutan tanpa mengkanibalisasi sesi tatap muka akut.
+GerakPulih AI bukan alat diagnosis maupun pengganti dokter Sp.KFR, fisioterapis ber-STR, atau goniometer klinis. Pengembangannya mengacu pada UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi [9] dan regulasi SaMD [10]. Dari sisi bisnis, model B2B2C diterapkan melalui skema *Minimum Facility Fee* sebesar Rp3.000.000 per klinik per bulan untuk maksimal 85 pasien aktif. Layanan ini dirancang sebagai solusi *Post-Discharge* atau *Step-Down Hybrid Maintenance*, sehingga klinik dan penyedia *homecare* dapat memperoleh pendapatan berulang dari pendampingan rehabilitasi lanjutan tanpa menggantikan terapi tatap muka pada fase akut.
 
-**Kata Kunci:** Rehabilitasi Pasca-Stroke, Fisioterapi Duduk, *On-Device Pose Tracking*, *Human-Centered AI*, UU PDP.
+**Kata Kunci:** Rehabilitasi Pascastroke, Fisioterapi Duduk, *Pose Tracking*, *Human-Centered AI*, UU PDP.
 
 ---
 
@@ -157,7 +165,7 @@ flowchart LR
 Profil latensi jalur kritis (target awal yang belum diuji): laptop/Snapdragon 7xx (WebGL) ditargetkan **`28 ms` p50 (`~35,7 FPS`) / `58 ms` p95 (`~17,2 FPS`)** (`<15 ms` tambahan saat audio diputar); Android RAM 2–3 GB (CPU WASM) pada **`152 ms` p50 (`~6,6 FPS`) / `333 ms` p95 (`~3,0 FPS`)** dengan peralihan ke Mode Panduan Audio bila $<3$ FPS; dan catatan suara opsional cloud pada **`1.600 ms` p50 / `3.850 ms` p95** (*fallback* skala nyeri lokal `~10 ms`).
 
 ## 7.2 *Roadmap* 12 Bulan dan Dampak Sosial
-- **Q1 (Pra-Komersial via Hibah Riset):** Wawancara 5–10 fisioterapis/pasien, uji goniometer 30 relawan & Android RAM 3 GB, tinjauan Sp.KFR + 2 fisioterapis, DPIA & izin etik KEPK/IRB [9], pra-klasifikasi SaMD (`e-Regalkes`) [10], dan dokumentasi IEC 62304 [17].
+- **Q1 (Pra-Komersial via Hibah Riset):** Wawancara 5–10 fisioterapis/pasien, uji goniometer 30 relawan & Android RAM 3 GB, tinjauan Sp.KFR + 2 fisioterapis, DPIA & izgit ain etik KEPK/IRB [9], pra-klasifikasi SaMD (`e-Regalkes`) [10], dan dokumentasi IEC 62304 [17].
 - **Q2 (Komersialisasi Awal):** Uji klinis terbatas pasca-KEPK dan peluncuran pada **2 klinik mitra** (impas operasional).
 - **Q3–Q4 (Ekspansi & Fase 2):** Pertumbuhan ke **4–6 klinik mitra**, penambahan mode kamera sagital, dan persiapan konektor SATUSEHAT.
 
@@ -208,7 +216,6 @@ Secara sosial, GerakPulih AI menargetkan kontribusi bagi Agenda Pembangunan Berk
 [20] United Nations, *Transforming Our World: The 2030 Agenda for Sustainable Development*, Resolution A/RES/70/1. New York, NY, USA: United Nations, 2015.
 
 ---
-\newpage
 
 # LAMPIRAN — DESAIN ANTARMUKA, WIREFRAME LOW-FIDELITY, DAN RENCANA VALIDASI
 *(Berada di luar batas 10 halaman teks sesuai ketentuan Guidebook Hackvidia 11.0)*
