@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GerakPulih AI — Wireframe Low-Fidelity Interaktif (Hackvidia 11.0)</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-alt: #eef0f3;
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #1f2937;
+      --border-soft: #9ca3af;
+      --accent: #111827;
+      --warn-bg: #fef3c7;
+      --warn-border: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-border: #991b1b;
+      --ok-bg: #dcfce7;
+      --ok-border: #166534;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Bilah Kontrol Presenter / Wireframe */
+    .topbar {
+      background: #111827;
+      color: #f9fafb;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid #374151;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wf-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border: 1px dashed #9ca3af;
+      background: #1f2937;
+      color: #e5e7eb;
+      text-transform: uppercase;
+    }
+
+    .topbar-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-top {
+      background: #374151;
+      color: #f9fafb;
+      border: 1px solid #6b7280;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .btn-top:hover { background: #4b5563; }
+    .btn-top.active { background: #f9fafb; color: #111827; }
+
+    /* Pita Langkah Navigasi */
+    .step-nav {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 8px 18px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .step-pill {
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-alt);
+      color: var(--ink);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .step-pill.current {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .step-pill.danger-pill {
+      border-style: dashed;
+      border-color: var(--danger-border);
+      color: var(--danger-border);
+      background: #fff5f5;
+    }
+    .step-pill.danger-pill.current {
+      background: var(--danger-border);
+      color: #ffffff;
+    }
+
+    /* Tata Letak Utama */
+    .stage {
+      max-width: 1220px;
+      margin: 18px auto 36px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 20px;
+      align-items: start;
+    }
+    body.clean-record .stage {
+      grid-template-columns: 1fr;
+      max-width: 960px;
+    }
+    body.clean-record .presenter-panel {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .stage { grid-template-columns: 1fr; }
+    }
+
+    /* Bingkai Wireframe Desktop vs Mobile */
+    .canvas-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .device-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 6px;
+    }
+
+    .wireframe-frame {
+      width: 100%;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      box-shadow: 6px 6px 0 #d1d5db;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .wireframe-frame.mobile {
+      max-width: 440px;
+      border-radius: 18px;
+      border-width: 3px;
+    }
+
+    .wf-header {
+      background: var(--surface-alt);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .wf-body {
+      padding: 16px;
+    }
+
+    /* Komponen Wireframe Low-Fidelity */
+    .box {
+      border: 1.5px solid var(--border);
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .box.dashed {
+      border-style: dashed;
+      background: #fafafa;
+    }
+    .box.warn {
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+    }
+    .box.danger {
+      background: var(--danger-bg);
+      border: 2px solid var(--danger-border);
+    }
+    .box.ok {
+      background: var(--ok-bg);
+      border: 2px solid var(--ok-border);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      text-transform: uppercase;
+    }
+    .tag.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-border); }
+    .tag.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-border); }
+    .tag.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-border); }
+
+    h2.screen-title {
+      margin: 0 0 8px 0;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    h3.sub-title {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+    }
+    p.small {
+      margin: 4px 0 8px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .wf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .wf-btn:hover { background: var(--surface-alt); }
+    .wf-btn.primary { background: var(--ink); color: #ffffff; }
+    .wf-btn.primary:hover { background: #374151; }
+    .wf-btn.primary:disabled {
+      background: #9ca3af;
+      border-color: #6b7280;
+      cursor: not-allowed;
+    }
+    .wf-btn.danger-btn {
+      background: var(--danger-border);
+      color: #ffffff;
+      border-color: #7f1d1d;
+    }
+    .wf-btn.warn-btn {
+      background: var(--warn-bg);
+      color: #78350f;
+      border-color: var(--warn-border);
+    }
+    .wf-btn.full { width: 100%; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px;
+      border: 1.5px solid var(--border-soft);
+      margin-bottom: 8px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #111827;
+      flex-shrink: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field-row {
+      margin-bottom: 10px;
+    }
+    .field-row label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .field-row select,
+    .field-row input[type="range"] {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+    }
+
+    /* Area Visual Kamera / SVG Wireframe */
+    .cam-viewport {
+      border: 2px dashed var(--border);
+      background: #f9fafb;
+      padding: 10px;
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .cam-status-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .metric-card {
+      border: 1.5px solid var(--border);
+      padding: 8px;
+      text-align: center;
+      background: #fafafa;
+    }
+    .metric-card .val {
+      font-size: 18px;
+      font-weight: 800;
+      display: block;
+    }
+    .metric-card .lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Tabel Dasbor */
+    table.wf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.wf-table th, table.wf-table td {
+      border: 1px solid var(--border-soft);
+      padding: 7px 8px;
+      text-align: left;
+    }
+    table.wf-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    /* Panel Catatan Presenter */
+    .presenter-panel {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 14px;
+      border-radius: 6px;
+      position: sticky;
+      top: 70px;
+    }
+    .presenter-panel h3 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .script-cue {
+      background: #f9fafb;
+      border-left: 4px solid #111827;
+      padding: 9px 10px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .action-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+    }
+    .action-list li { margin-bottom: 5px; }
+
+    .audio-highlight {
+      outline: 3px solid #111827;
+      background: #fef9c3 !important;
+      transition: background 0.2s;
+    }
+
+    .pain-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .pain-option.selected {
+      background: #111827;
+      color: #ffffff;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <strong style="font-size:15px;">GERAKPULIH AI</strong>
+      <span class="wf-badge">Low-Fidelity Wireframe Prototype — Tahap Preliminary</span>
+    </div>
+    <div class="topbar-controls">
+      <button class="btn-top" id="btnResetDemo" title="Kembalikan simulasi ke awal">Reset Simulasi</button>
+      <button class="btn-top" id="btnCleanMode" title="Sembunyikan panel catatan untuk rekaman video layar penuh">Mode Rekam Bersih</button>
+    </div>
+  </header>
+
+  <nav class="step-nav" aria-label="Navigasi Layar Wireframe">
+    <button class="step-pill" data-screen="6a">6A. Skrining Terapis</button>
+    <button class="step-pill" data-screen="1">1. Consent Ps. 26</button>
+    <button class="step-pill" data-screen="2">2. Safety Check-in</button>
+    <button class="step-pill" data-screen="3">3. Calibration Gate</button>
+    <button class="step-pill" data-screen="3b">3B. Mode Audio Aman</button>
+    <button class="step-pill" data-screen="4">4. Latihan On-Device</button>
+    <button class="step-pill danger-pill" data-screen="5a">5A. Blokir Darurat</button>
+    <button class="step-pill" data-screen="5b">5B. Cek Nyeri Lokal</button>
+    <button class="step-pill" data-screen="6b">6B. Dasbor Terapis</button>
+  </nav>
+
+  <main class="stage">
+    <section class="canvas-wrap">
+      <div class="device-meta">
+        <span id="routeLabel">Rute PWA: /terapis/pasien/baru</span>
+        <span id="viewportLabel">Tampilan: Desktop Klinik</span>
+      </div>
+      <div id="frameContainer" class="wireframe-frame"></div>
+      <div class="footer-note">
+        Skenario ilustrasi persona hipotesis (Bapak Rahmat 58 thn, Rina 27 thn, Mas Bima S.Ft) · Bukan alat diagnosis maupun pengganti goniometer klinis · Berjalan 100% luring di browser.
+      </div>
+    </section>
+
+    <aside class="presenter-panel" id="presenterPanel">
+      <h3>Catatan Pembicara (Segmen 3 Video)</h3>
+      <div class="script-cue" id="cueText"></div>
+      <strong style="font-size:12px;">Aksi Klik Disarankan Saat Rekam:</strong>
+      <ol class="action-list" id="cueActions"></ol>
+    </aside>
+  </main>
+
+  <script>
+    const state = {
+      screen: '6a',
+      // Layar 6A (Skrining & Resep Terapis)
+      patientId: '#GP-0142',
+      subluxation: true,
+      masScore: '1+',
+      requireCompanion: true,
+      exerciseType: 'Seated Shoulder Abduction (Bidang Frontal)',
+      targetAngle: 60,
+      targetReps: 8,
+      qrIssued: false,
+      // Layar 1 (Consent)
+      audioPlaying: false,
+      consentLocal: false,
+      consentCloud: false,
+      // Layar 2 (Safety Check-in)
+      seatStable: false,
+      feetFlat: false,
+      companionPresent: false,
+      // Layar 3 (Calibration Gate)
+      calibFails: 0,
+      // Layar 4 (Latihan On-Device)
+      repsDone: 3,
+      currentAngle: 54,
+      trunkLeanWarn: false,
+      autoPaused: false,
+      pauseReason: '',
+      // Layar 5A & 5B
+      blockReason: '',
+      painBucket: null,
+      voiceNoteOptIn: false,
+      // Layar 6B (Log Dasbor)
+      trendAngles: [45, 48, 50, 52, 54, 56],
+      logs: [
+        { date: '30 Nov', status: 'Auto-Pause / Nyeri', angle: '52°', pain: '6/10 (Stop Sesi)', note: 'Pegal di akhir set' },
+        { date: '02 Des', status: 'Selesai Aman', angle: '54°', pain: '2/10 (Nyaman)', note: 'Lokal (tanpa suara)' },
+        { date: '04 Des', status: 'Selesai Aman', angle: '56°', pain: '1/10 (Nyaman)', note: 'Lokal (tanpa suara)' }
+      ]
+    };
+
+    const cues = {
+      '6a': {
+        route: '/terapis/pasien/baru & /resep',
+        viewport: 'Desktop Klinik (Fisioterapis)',
+        text: '"Di Layar 6 sisi klinik, fisioterapis melakukan skrining wajib. Jika MAS dipilih 3 ke atas, sistem otomatis menolak latihan kamera mandiri. Karena Bapak Rahmat memiliki subluksasi ringan dan MAS 1+, sistem mengunci mode Active-Assisted di 60 derajat."',
+        actions: [
+          'Ubah MAS ke "3" sebentar untuk tunjukkan kotak Blokir Eksklusi Klinis.',
+          'Kembalikan MAS ke "1+" dan pastikan Subluksasi = Ya (Active-Assisted 60°).',
+          'Klik "Terbitkan QR & Buka Sisi Pasien" untuk masuk ke Layar 1.'
+        ]
+      },
+      '1': {
+        route: '/pasien/consent',
+        viewport: 'Mobile PWA (Pasien & Pendamping)',
+        text: '"Di rumah, Layar 1 menampilkan persetujuan berhuruf besar dengan narasi audio lambat sesuai Pasal 26 UU PDP: pemrosesan video lokal wajib dipisahkan dari fitur cloud opsional yang mati secara default."',
+        actions: [
+          'Klik "Putar Audio Narasi" (lihat sorotan teks aksesibel).',
+          'Centang Checkbox 1 (Wajib Lokal); biarkan Checkbox 2 (Cloud) tetap OFF.',
+          'Klik "Lanjut ke Cek Keselamatan".'
+        ]
+      },
+      '2': {
+        route: '/pasien/sesi/cek-aman',
+        viewport: 'Mobile PWA (Layar 0 — Safety Check-in)',
+        text: '"Di Layar 2, bila pasien melaporkan pusing, nyeri dada, atau nyeri bahu tajam, prinsip Reject-by-Default langsung memblokir sesi ke Layar 5A. Setelah kondisi aman serta rem kursi roda dan pendamping dicentang, barulah kamera boleh menyala."',
+        actions: [
+          'Klik "YA, ADA KELUHAN" untuk mendemokan blokir darurat Layar 5A.',
+          'Dari Layar 5A, klik "Kembali ke Cek Keselamatan".',
+          'Centang 3 syarat kursi/rem kursi roda & pendamping, lalu klik "Mulai Kalibrasi Kamera".'
+        ]
+      },
+      '3': {
+        route: '/pasien/sesi/kalibrasi',
+        viewport: 'Mobile PWA (Calibration Gate Frontal)',
+        text: '"Layar 3 memeriksa tegak perangkat lewat DeviceOrientation, keselarasan bahu frontal, cahaya, dan IoU Lock satu subjek. Jika gagal 2 kali berturut-turut, sistem otomatis menawarkan Mode Panduan Audio Aman agar lansia tidak frustrasi."',
+        actions: [
+          'Klik "Simulasi Gagal Kalibrasi" 2× untuk memunculkan tombol Mode Audio Aman.',
+          'Opsional: klik singkat Mode Audio Aman (Layar 3B) lalu kembali.',
+          'Klik "Kalibrasi Lolos -> Mulai Latihan".'
+        ]
+      },
+      '3b': {
+        route: '/pasien/sesi/audio-aman',
+        viewport: 'Mobile PWA (Fallback Tanpa Kamera)',
+        text: '"Ini adalah Mode Panduan Audio Aman: bekerja luring tanpa kamera saat pencahayaan redup atau FPS perangkat Android murah turun di bawah 3 FPS."',
+        actions: [
+          'Tunjukkan kontrol tempo lambat dan tombol besar Selesai/Berhenti.',
+          'Klik "Kembali ke Kalibrasi / Latihan" untuk lanjut ke Layar 4.'
+        ]
+      },
+      '4': {
+        route: '/pasien/sesi/latihan',
+        viewport: 'Mobile PWA (Sesi Pose On-Device)',
+        text: '"Di Layar 4, rangka 2D dan busur target 60 derajat diproses lokal di RAM tanpa unggah video. Sistem memantau trunk lean dan menerapkan Auto-Pause otomatis saat orang kedua masuk atau lengan diam >5 detik, sehingga pasien tidak membungkuk 2 meter ke layar."',
+        actions: [
+          'Klik "+1 Repetisi Aman" untuk menggerakkan busur sudut menuju 60°.',
+          'Klik "Simulasi Trunk Lean" untuk melihat peringatan postur.',
+          'Klik "Simulasi Auto-Pause" -> klik "Lanjutkan Sesi".',
+          'Klik "Selesai Set -> Evaluasi Nyeri".'
+        ]
+      },
+      '5a': {
+        route: '/pasien/sesi/hentikan-aman',
+        viewport: 'Mobile PWA (Reject-by-Default)',
+        text: '"Layar 5A adalah pagar keselamatan utama: setiap gejala henti atau tombol darurat pendamping menghentikan sesi seketika dengan akses panggil Klinik dan IGD 119."',
+        actions: [
+          'Tunjukkan tombol cepat IGD / 119 dan Hubungi Klinik.',
+          'Klik "Kembali ke Cek Keselamatan" untuk melanjutkan alur normal.'
+        ]
+      },
+      '5b': {
+        route: '/pasien/sesi/evaluasi',
+        viewport: 'Mobile PWA (Evaluasi Nyeri Lokal)',
+        text: '"Usai set latihan, Layar 5B mewajibkan check-in skala nyeri lokal 0–10. Catatan suara cloud tetap OFF secara default untuk menjaga privasi dan hemat biaya."',
+        actions: [
+          'Pilih skor "0–2 Nyaman" (atau coba "6–10 Nyeri" untuk lihat peringatan stop sesi).',
+          'Klik "Simpan ke Log Lokal" untuk langsung melihat update di Dasbor Terapis (Layar 6B).'
+        ]
+      },
+      '6b': {
+        route: '/terapis/pasien/GP-0142',
+        viewport: 'Desktop Klinik (Dasbor Ringkas Terapis)',
+        text: '"Terakhir, di Dasbor Terapis Layar 6B, klinik memantau tren sudut relatif 14 hari, kepatuhan sesi, dan bendera Auto-Pause atau nyeri—semuanya tanpa satu pun berkas video mentah pasien."',
+        actions: [
+          'Sorot badge "NOL VIDEO MENTAH" dan catatan "Tren relatif — bukan pengganti goniometer".',
+          'Tunjukkan baris log terbaru hasil simulasi Layar 4 & 5B.'
+        ]
+      }
+    };
+
+    function go(screenId) {
+      state.screen = screenId;
+      render();
+    }
+
+    function render() {
+      const frame = document.getElementById('frameContainer');
+      const isMobile = ['1', '2', '3', '3b', '4', '5a', '5b'].includes(state.screen);
+      frame.className = 'wireframe-frame' + (isMobile ? ' mobile' : '');
+
+      // Update navigasi atas
+      document.querySelectorAll('.step-pill').forEach(btn => {
+        btn.classList.toggle('current', btn.dataset.screen === state.screen);
+      });
+
+      const cue = cues[state.screen];
+      document.getElementById('routeLabel').textContent = 'Rute PWA: ' + cue.route;
+      document.getElementById('viewportLabel').textContent = 'Tampilan: ' + cue.viewport;
+      document.getElementById('cueText').textContent = cue.text;
+      const ul = document.getElementById('cueActions');
+      ul.innerHTML = '';
+      cue.actions.forEach(a => {
+        const li = document.createElement('li');
+        li.textContent = a;
+        ul.appendChild(li);
+      });
+
+      if (state.screen === '6a') frame.innerHTML = renderScreen6A();
+      else if (state.screen === '1') frame.innerHTML = renderScreen1();
+      else if (state.screen === '2') frame.innerHTML = renderScreen2();
+      else if (state.screen === '3') frame.innerHTML = renderScreen3();
+      else if (state.screen === '3b') frame.innerHTML = renderScreen3B();
+      else if (state.screen === '4') frame.innerHTML = renderScreen4();
+      else if (state.screen === '5a') frame.innerHTML = renderScreen5A();
+      else if (state.screen === '5b') frame.innerHTML = renderScreen5B();
+      else if (state.screen === '6b') frame.innerHTML = renderScreen6B();
+
+      bindEvents();
+    }
+
+    function renderScreen6A() {
+      const masVal = state.masScore;
+      const excluded = (masVal === '3' || masVal === '4');
+      const maxSlider = state.subluxation ? 60 : 85;
+      if (state.targetAngle > maxSlider) state.targetAngle = maxSlider;
+
+      return `
+        <div class="wf-header">
+          <span>LAYAR 6A: SKRINING KLINIS & RESEP DIGITAL TERAPIS</span>
+          <span class="tag">Therapist-in-the-Loop</span>
+        </div>
+        <div class="wf-body">
+          <div class="box dashed">
+            <strong>Pasien Pseudonim:</strong> ${state.patientId} (Ilustrasi: Bapak Rahmat, 58 thn — Hemiparesis Kiri)<br/>
+            <span class="small">Klinik = Pengendali Data (UU PDP) · Tidak menyimpan NIK/video di server GerakPulih.</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="box">
+              <h3 class="sub-title">1. Formulir Skrining Kontraindikasi Wajib</h3>
+              <div class="field-row">
+                <label>Spastisitas — Modified Ashworth Scale (MAS)</label>
+                <select id="selMas">
+                  <option value="0" ${masVal==='0'?'selected':''}>MAS 0 (Normal)</option>
+                  <option value="1" ${masVal==='1'?'selected':''}>MAS 1 (Ringan)</option>
+                  <option value="1+" ${masVal==='1+'?'selected':''}>MAS 1+ (Ringan-Sedang)</option>
+                  <option value="2" ${masVal==='2'?'selected':''}>MAS 2 (Sedang — Perlu Pengawasan)</option>
+                  <option value="3" ${masVal==='3'?'selected':''}>MAS 3 (Berat — Klonus/Kaku)</option>
+                  <option value="4" ${masVal==='4'?'selected':''}>MAS 4 (Rigiditas Berat)</option>
+                </select>
+              </div>
+              <label class="check-item">
+                <input type="checkbox" id="chkSublux" ${state.subluxation ? 'checked' : ''} />
+                <span><strong>Subluksasi Bahu Inferior Ditemukan</strong><br/><span class="small">Otomatis kunci mode Active-Assisted & batasi sudut 45°–60°.</span></span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chkCompReq" ${state.requireCompanion ? 'checked' : ''} />
+                <span><strong>Wajib Pendamping di Ruangan</strong><br/><span class="small">Berdasarkan evaluasi keseimbangan duduk (Sitting Balance).</span></span>
+              </label>
+            </div>
+
+            <div class="box">
+              <h3 class="sub-title">2. Pengaturan Resep Bidang Frontal (Maks. 2 Gerakan)</h3>
+              ${excluded ? `
+                <div class="box danger">
+                  <strong>[BLOKIR EKSKLUSI KLINIS] MAS ≥ 3</strong>
+                  <p class="small" style="color:#7f1d1d;">Pasien dengan spastisitas berat (MAS ≥ 3) atau klonus tak terkendali <strong>dilarang</strong> menggunakan latihan kamera mandiri di rumah. Rujuk tatap muka Sp.KFR / fisioterapis.</p>
+                </div>
+              ` : `
+                <div class="field-row">
+                  <label>Gerakan Terpilih (Rilis Awal Bidang Frontal Saja)</label>
+                  <select id="selEx">
+                    <option ${state.exerciseType.includes('Abduction')?'selected':''}>Seated Shoulder Abduction (Bidang Frontal)</option>
+                    <option ${state.exerciseType.includes('Elbow')?'selected':''}>Seated Elbow Flexion–Extension (Bidang Frontal)</option>
+                  </select>
+                </div>
+                <div class="box ok">
+                  <strong>Mode Terkunci:</strong> ${state.subluxation ? 'ACTIVE-ASSISTED (Tangan sehat menopang lengan lemah)' : 'AKTIF MURNI'}
+                </div>
+                <div class="field-row">
+                  <label>Batas Sudut Aman Terapis: <strong>${state.targetAngle}°</strong> (Rentang diizinkan: 45°–${maxSlider}°)</label>
+                  <input type="range" id="rngAngle" min="45" max="${maxSlider}" step="5" value="${state.targetAngle}" />
+                </div>
+                <div class="box dashed" style="font-size:12px;">
+                  [QR CODE #GP-0142] Paket resep terenkripsi siap dipindai di perangkat pasien (tanpa unggah video).
+                </div>
+                <button class="wf-btn primary full" id="btnToPatient">Terbitkan QR &amp; Buka Sisi Pasien (Layar 1) →</button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScreen1() {
+      const boxClass = state.audioPlaying ? 'box dashed audio-highlight' : 'box dashed';
+      return `
+        <div class="wf-header">
+          <span>GERAKPULIH AI · LAYAR 1</span>
+          <span class="tag">Pasal 26 UU PDP</span>
+        </div>
+        <div class="wf-body">
+          <button class="wf-btn warn-btn full" id="btnPlayNarasi" style="margin-bottom:10px;">
+            ${state.audioPlaying ? '⏸ Hentikan Simulasi Audio Narasi Lambat' : '🔊 Putar Audio Narasi Bahasa Indonesia (Tempo Lambat)'}
+          </button>
+
+          <div class="box danger">
+            <strong>[!] PENEGASAN NON-DIAGNOSIS</strong>
+            <p class="small" style="color:#7f1d1d;">Aplikasi ini <strong>BUKAN alat diagnosis medis</strong>, bukan pengganti dokter Sp.KFR, fisioterapis ber-STR, atau goniometer klinis. Sudut kamera hanya sebagai tren relatif latihan.</p>
+          </div>
+
+          <div class="${boxClass}">
+            <h3 class="sub-title">Persetujuan Aksesibel (Pasien &amp; Pendamping)</h3>
+            <label class="check-item">
+              <input type="checkbox" id="chkLocal" ${state.consentLocal ? 'checked' : ''} />
+              <span><strong>1. Pemrosesan Video Lokal di RAM (WAJIB)</strong><br/><span class="small">Kamera diproses di perangkat via MediaPipe WASM. Video TIDAK pernah dikirim atau disimpan ke server.</span></span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkCloud" ${state.consentCloud ? 'checked' : ''} />
+              <span><strong>2. Catatan Suara Cloud &amp; WA Netral (OPSIONAL — Default OFF)</strong><br/><span class="small">Transfer lintas negara terpisah (Pasal 56 UU PDP). Biarkan mati untuk mode luring penuh.</span></span>
+            </label>
+            <div style="font-size:12px; padding:6px; border:1px solid #d1d5db; background:#fff;">
+              ✓ Pendamping terdaftar: <strong>Rina (Keluarga)</strong> · Resep: <strong>${state.targetAngle}° (${state.subluxation ? 'Active-Assisted' : 'Aktif'})</strong>
+            </div>
+          </div>
+
+          <button class="wf-btn primary full" id="btnToLayar2" ${state.consentLocal ? '' : 'disabled'}>
+            LANJUT KE CEK KESELAMATAN (LAYAR 2) →
+          </button>
+        </div>
+      `;
+    }
+
+    function renderScreen2() {
+      const ready = state.seatStable && state.feetFlat && (!state.requireCompanion || state.companionPresent);
+      return `
+        <div class="wf-header">
+          <span>LAYAR 2: SAFETY CHECK-IN 2 BAGIAN</span>
+          <span class="tag danger">Layar 0</span>
+        </div>
+        <div class="wf-body">
+          <div class="box danger">
+            <h3 class="sub-title">BAGIAN A — GEJALA MEDIS HENTI</h3>
+            <p class="small" style="color:#111827;">Apakah saat ini Anda merasa <strong>pusing, nyeri dada, sesak napas, nyeri bahu tajam saat diam, atau lengan kejang mendadak</strong>?</p>
+            <div class="btn-row">
+              <button class="wf-btn danger-btn" id="btnSymptomYes" style="flex:1;">YA, ADA KELUHAN</button>
+              <button class="wf-btn" id="btnSymptomNo" style="flex:1; background:#dcfce7; border-color:#166534;">TIDAK, MERASA BAIK</button>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3 class="sub-title">BAGIAN B — KEAMANAN TEMPAT DUDUK (WAJIB)</h3>
+            <label class="check-item">
+              <input type="checkbox" id="chkSeat" ${state.seatStable ? 'checked' : ''} />
+              <span>Kursi stabil bersandaran tangan / <strong>REM KURSI RODA TERKUNCI</strong></span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkFeet" ${state.feetFlat ? 'checked' : ''} />
+              <span>Kedua telapak kaki menapak rata di lantai</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkComp" ${state.companionPresent ? 'checked' : ''} />
+              <span>Pendamping (Rina) berada di ruangan mendampingi sesi</span>
+            </label>
+          </div>
+
+          <button class="wf-btn primary full" id="btnToLayar3" ${ready ? '' : 'disabled'}>
+            MULAI KALIBRASI KAMERA (LAYAR 3) →
+          </button>
+        </div>
+      `;
+    }
+
+    function renderScreen3() {
+      const failCount = state.calibFails;
+      const showFallback = failCount >= 2;
+      return `
+        <div class="wf-header">
+          <span>LAYAR 3: CALIBRATION GATE FRONTAL</span>
+          <span class="tag">${failCount === 0 ? 'Siap Uji' : 'Gagal ' + failCount + '× / 2'}</span>
+        </div>
+        <div class="wf-body">
+          <div class="cam-viewport">
+            <div class="cam-status-row">
+              <span class="tag ${failCount>0?'warn':'ok'}">Waterpass DeviceOrientation: ${failCount>0?'Miring 12°':'TEGAK 0° ✓'}</span>
+              <span class="tag ok">IoU Lock: 1 Subjek (numPoses=2) ✓</span>
+            </div>
+            <svg viewBox="0 0 320 150" width="100%" height="140" style="border:1px solid #d1d5db; background:#fff;">
+              <line x1="160" y1="8" x2="160" y2="142" stroke="#9ca3af" stroke-dasharray="4 4" />
+              <circle cx="160" cy="40" r="16" fill="none" stroke="#111827" stroke-width="2" />
+              <line x1="120" y1="70" x2="200" y2="70" stroke="#111827" stroke-width="2.5" />
+              <line x1="160" y1="56" x2="160" y2="115" stroke="#111827" stroke-width="2" />
+              <rect x="112" y="110" width="96" height="26" fill="none" stroke="#6b7280" stroke-dasharray="3 3" />
+              <text x="160" y="128" font-size="10" text-anchor="middle" fill="#4b5563">Siluet Duduk Frontal · Jarak ~1,5 m</text>
+            </svg>
+            <div class="cam-status-row" style="margin-top:6px; margin-bottom:0;">
+              <span class="tag ${failCount>0?'warn':'ok'}">Cahaya (visibility ≥ 0,65): ${failCount>0?'Redup':'Cukup ✓'}</span>
+              <span class="tag ok">Rasio Bahu Frontal: Sejajar ✓</span>
+            </div>
+          </div>
+
+          ${showFallback ? `
+            <div class="box warn">
+              <strong>Batas 2× Gagal Kalibrasi Tercapai (Anti-Frustrasi)</strong>
+              <p class="small" style="color:#78350f;">Kamera redup/miring tanpa tripod. Lansia tidak dipaksa mengulang terus—lanjutkan aman tanpa kamera:</p>
+              <button class="wf-btn warn-btn full" id="btnToAudioMode">🔊 Pakai Mode Panduan Audio Aman (Tanpa Kamera)</button>
+            </div>
+          ` : ''}
+
+          <div class="btn-row">
+            <button class="wf-btn" id="btnSimCalibFail" style="flex:1;">Simulasi Gagal Kalibrasi (${failCount}/2)</button>
+            <button class="wf-btn primary" id="btnToLayar4" style="flex:1;">Kalibrasi Lolos → Latihan</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScreen3B() {
+      return `
+        <div class="wf-header">
+          <span>LAYAR 3B: MODE PANDUAN AUDIO AMAN</span>
+          <span class="tag warn">Tanpa Kamera · Luring</span>
+        </div>
+        <div class="wf-body">
+          <div class="box warn">
+            <strong>Graceful Degradation Aktif</strong>
+            <p class="small" style="color:#78350f;">Dipicu otomatis saat kalibrasi gagal 2× berturut-turut atau FPS Android RAM 2–3 GB turun &lt;3 FPS.</p>
+          </div>
+          <div class="box dashed" style="text-align:center; padding:20px 12px;">
+            <div style="font-size:28px;">🔊</div>
+            <strong>Klip Audio Lokal Statis (Rp 0 · Luring)</strong>
+            <p class="small">"Angkat lengan pelan dibantu tangan sehat... tahan 2 detik... turunkan perlahan."</p>
+            <div class="tag">Target Terapis: ${state.targetAngle}° · ${state.targetReps} Repetisi</div>
+          </div>
+          <div class="btn-row">
+            <button class="wf-btn" id="btnBackToCalib" style="flex:1;">← Kembali ke Kalibrasi</button>
+            <button class="wf-btn primary" id="btnAudioToEval" style="flex:1;">Selesai Set → Cek Nyeri</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScreen4() {
+      const armRad = (state.currentAngle * Math.PI) / 180;
+      const armX = 160 - Math.round(Math.sin(armRad) * 58);
+      const armY = 72 + Math.round(Math.cos(armRad) * 58);
+      const leanShift = state.trunkLeanWarn ? 16 : 0;
+
+      return `
+        <div class="wf-header">
+          <span>LAYAR 4: SESI LATIHAN ON-DEVICE</span>
+          <span class="tag ok">🔒 Video di RAM Saja</span>
+        </div>
+        <div class="wf-body">
+          <div class="box dashed" style="padding:7px 10px; font-size:12px;">
+            <strong>${state.exerciseType}</strong> · Batas Terapis: <strong>${state.targetAngle}°</strong> (${state.subluxation ? 'Active-Assisted' : 'Aktif'})
+          </div>
+
+          <div class="cam-viewport">
+            <div class="cam-status-row">
+              <span class="tag ok">MediaPipe WASM: 33 Landmarks</span>
+              <span class="tag ${state.trunkLeanWarn ? 'danger' : 'ok'}">${state.trunkLeanWarn ? '⚠ Kurangi Miring Badan (Trunk Lean)' : 'Postur Tegak ✓'}</span>
+            </div>
+
+            <svg viewBox="0 0 320 155" width="100%" height="145" style="border:1px solid #d1d5db; background:#fff;">
+              <!-- Acuan Gravitasi DeviceOrientation -->
+              <line x1="160" y1="8" x2="160" y2="145" stroke="#9ca3af" stroke-dasharray="4 3" />
+              <text x="165" y="18" font-size="9" fill="#6b7280">Sumbu Gravitasi (DeviceOrientation)</text>
+              <!-- Busur Target Terapis -->
+              <path d="M 160 112 A 40 40 0 0 1 125 92" fill="none" stroke="#166534" stroke-width="2" stroke-dasharray="3 2" />
+              <text x="88" y="96" font-size="10" font-weight="bold" fill="#166534">Target ${state.targetAngle}°</text>
+              <!-- Rangka Pasien -->
+              <circle cx="${160 + leanShift}" cy="40" r="14" fill="none" stroke="#111827" stroke-width="2" />
+              <line x1="${128 + leanShift}" y1="72" x2="${192 + leanShift}" y2="72" stroke="#111827" stroke-width="2.5" />
+              <line x1="${160 + leanShift}" y1="54" x2="160" y2="122" stroke="#111827" stroke-width="2.5" />
+              <!-- Lengan Target (Kiri) + Penopang Active-Assisted -->
+              <line x1="${128 + leanShift}" y1="72" x2="${armX - 28 + leanShift}" y2="${armY}" stroke="#111827" stroke-width="3.5" />
+              <circle cx="${armX - 28 + leanShift}" cy="${armY}" r="4.5" fill="#111827" />
+              <line x1="${192 + leanShift}" y1="72" x2="${armX - 28 + leanShift}" y2="${armY + 4}" stroke="#6b7280" stroke-width="2" stroke-dasharray="3 2" />
+              <text x="160" y="144" font-size="10" text-anchor="middle" fill="#4b5563">Sudut Relatif atan2: ${state.currentAngle}° · Klip Audio Tempo Lambat Luring</text>
+            </svg>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-card"><span class="val">${state.repsDone} / ${state.targetReps}</span><span class="lbl">Repetisi</span></div>
+            <div class="metric-card"><span class="val">${state.currentAngle}°</span><span class="lbl">Tren Sudut Rel.</span></div>
+            <div class="metric-card"><span class="val">${state.autoPaused ? 'JEDA' : 'AKTIF'}</span><span class="lbl">Status FSM</span></div>
+          </div>
+
+          ${state.autoPaused ? `
+            <div class="box warn">
+              <strong>⏸ AUTO-PAUSE OTOMATIS AKTIF</strong>
+              <p class="small" style="color:#78350f;">${state.pauseReason} — Pasien tidak perlu membungkuk 1,5–2 m ke layar.</p>
+              <button class="wf-btn primary full" id="btnResumeSession">▶ Lanjutkan Sesi Dengan Aman</button>
+            </div>
+          ` : `
+            <div class="btn-row" style="margin-bottom:8px;">
+              <button class="wf-btn" id="btnAddRep" style="flex:1;">+1 Repetisi Aman</button>
+              <button class="wf-btn" id="btnToggleLean" style="flex:1;">Simulasi Trunk Lean</button>
+            </div>
+            <button class="wf-btn warn-btn full" id="btnSimAutoPause" style="margin-bottom:8px;">Simulasi Auto-Pause (Diam &gt;5 dtk / Orang Ke-2 Masuk)</button>
+          `}
+
+          <div class="btn-row">
+            <button class="wf-btn danger-btn" id="btnEmergencyStop" style="flex:1;">BERHENTI / NYERI (PENDAMPING)</button>
+            <button class="wf-btn primary" id="btnFinishSet" style="flex:1;">Selesai Set → Evaluasi</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScreen5A() {
+      return `
+        <div class="wf-header" style="background:#fee2e2; border-color:#991b1b; color:#7f1d1d;">
+          <span>LAYAR 5A: BLOKIR KESELAMATAN</span>
+          <span class="tag danger">Reject-by-Default</span>
+        </div>
+        <div class="wf-body">
+          <div class="box danger">
+            <h2 class="screen-title" style="color:#7f1d1d;">[!] SESI DIHENTIKAN AMAN</h2>
+            <p class="small" style="color:#111827;"><strong>Pemicu:</strong> ${state.blockReason || 'Keluhan medis/keamanan duduk terdeteksi pada Check-in atau Sesi.'}</p>
+            <p class="small" style="color:#7f1d1d;">Jangan lanjutkan latihan. Tetap duduk tenang bersama pendamping. Jika ada nyeri dada, sesak, atau tanda stroke berulang (BE-FAST), segera hubungi IGD.</p>
+          </div>
+          <button class="wf-btn danger-btn full" style="margin-bottom:8px;" onclick="alert('Simulasi panggilan cepat: Menghubungi IGD / 119')">📞 HUBUNGI IGD / 119</button>
+          <button class="wf-btn full" style="margin-bottom:10px;" onclick="alert('Simulasi panggilan cepat: Menghubungi Fisioterapis Klinik Mitra')">🏥 HUBUNGI KLINIK FISIOTERAPI</button>
+          <button class="wf-btn primary full" id="btnBackFromBlock">← Kembali ke Cek Keselamatan (Layar 2)</button>
+        </div>
+      `;
+    }
+
+    function renderScreen5B() {
+      const p = state.painBucket;
+      return `
+        <div class="wf-header">
+          <span>LAYAR 5B: EVALUASI NYERI LOKAL</span>
+          <span class="tag">IndexedDB Luring</span>
+        </div>
+        <div class="wf-body">
+          <div class="box">
+            <h3 class="sub-title">Bagaimana rasa bahu setelah set ini? (Wajib)</h3>
+            <button class="pain-option ${p==='0-2'?'selected':''}" data-pain="0-2">0–2 · Nyaman / Tidak Nyeri</button>
+            <button class="pain-option ${p==='3-5'?'selected':''}" data-pain="3-5">3–5 · Pegal Ringan (Pantau Terapis)</button>
+            <button class="pain-option ${p==='6-10'?'selected':''}" data-pain="6-10">6–10 · NYERI TAJAM → STOP SESI &amp; KIRIM ALERT</button>
+          </div>
+
+          ${p === '6-10' ? `
+            <div class="box danger">
+              <strong>Peringatan Skor Nyeri ≥ 6:</strong> Sesi hari ini dihentikan dan bendera nyeri dikirim ke Dasbor Terapis.
+            </div>
+          ` : ''}
+
+          <div class="box dashed">
+            <label class="check-item" style="margin-bottom:4px;">
+              <input type="checkbox" id="chkVoiceNote" ${state.voiceNoteOptIn ? 'checked' : ''} />
+              <span><strong>Tambah Catatan Suara Opsional (Default OFF)</strong><br/><span class="small">Memakai gpt-transcribe + gpt-6-luna (Transfer AS, Consent Ps. 56). Jangan sebut Nama/NIK.</span></span>
+            </label>
+          </div>
+
+          <button class="wf-btn primary full" id="btnSaveLog" ${p ? '' : 'disabled'}>
+            SIMPAN KE LOG LOKAL &amp; LIHAT DASBOR TERAPIS (LAYAR 6B) →
+          </button>
+        </div>
+      `;
+    }
+
+    function renderScreen6B() {
+      const pts = state.trendAngles;
+      const maxX = 480;
+      const stepX = Math.floor((maxX - 60) / Math.max(1, pts.length - 1));
+      const coords = pts.map((ang, i) => {
+        const x = 35 + i * stepX;
+        const y = 120 - Math.round(((ang - 40) / 50) * 90);
+        return { x, y, ang };
+      });
+      const poly = coords.map(c => `${c.x},${c.y}`).join(' ');
+
+      return `
+        <div class="wf-header">
+          <span>LAYAR 6B: DASBOR RINGKAS TERAPIS — KLINIK MITRA</span>
+          <span class="tag ok">NOL VIDEO MENTAH</span>
+        </div>
+        <div class="wf-body">
+          <div class="box dashed" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>Pasien ID: ${state.patientId} (Pseudonim)</strong> · Status: <em>Post-Discharge Step-Down</em><br/>
+              <span class="small">Skrining: Subluksasi [${state.subluxation?'Ya → Active-Assisted':'Tidak'}] · MAS [${state.masScore}] · Resep Maks [${state.targetAngle}°]</span>
+            </div>
+            <span class="tag">Kuota Klinik: 60 / 85 Pasien</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="box">
+              <h3 class="sub-title">Grafik Tren Sudut Relatif 14 Hari</h3>
+              <svg viewBox="0 0 520 140" width="100%" height="135" style="border:1px solid #d1d5db; background:#fafafa;">
+                <line x1="30" y1="20" x2="30" y2="125" stroke="#6b7280" />
+                <line x1="30" y1="125" x2="500" y2="125" stroke="#6b7280" />
+                <line x1="30" y1="${120 - Math.round(((state.targetAngle - 40)/50)*90)}" x2="500" y2="${120 - Math.round(((state.targetAngle - 40)/50)*90)}" stroke="#991b1b" stroke-dasharray="4 3" />
+                <polyline fill="none" stroke="#111827" stroke-width="2.5" points="${poly}" />
+                ${coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="4" fill="#111827" /><text x="${c.x}" y="${c.y - 8}" font-size="10" text-anchor="middle">${c.ang}°</text>`).join('')}
+              </svg>
+              <p class="small" style="margin-bottom:0;"><strong>Catatan Jujur:</strong> Tren sudut relatif kamera 2D (bukan pengganti goniometer klinis).</p>
+            </div>
+
+            <div class="box">
+              <h3 class="sub-title">Ringkasan Kepatuhan &amp; Bendera Keselamatan</h3>
+              <table class="wf-table">
+                <thead>
+                  <tr><th>Tanggal</th><th>Status</th><th>Sudut</th><th>Nyeri</th></tr>
+                </thead>
+                <tbody>
+                  ${state.logs.slice().reverse().map(l => `
+                    <tr>
+                      <td>${l.date}</td>
+                      <td>${l.status}</td>
+                      <td>${l.angle}</td>
+                      <td>${l.pain}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+              <div class="btn-row">
+                <button class="wf-btn" id="btnEditRecipe" style="flex:1;">Ubah Resep (Layar 6A)</button>
+                <button class="wf-btn primary" style="flex:1;" onclick="alert('Ringkasan kontrol diekspor (JSON/CSV tanpa video mentah).')">Ekspor Ringkasan Kontrol</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindEvents() {
+      // Layar 6A
+      const selMas = document.getElementById('selMas');
+      if (selMas) selMas.onchange = (e) => { state.masScore = e.target.value; render(); };
+      const chkSublux = document.getElementById('chkSublux');
+      if (chkSublux) chkSublux.onchange = (e) => {
+        state.subluxation = e.target.checked;
+        state.targetAngle = state.subluxation ? 60 : 75;
+        render();
+      };
+      const chkCompReq = document.getElementById('chkCompReq');
+      if (chkCompReq) chkCompReq.onchange = (e) => { state.requireCompanion = e.target.checked; render(); };
+      const selEx = document.getElementById('selEx');
+      if (selEx) selEx.onchange = (e) => { state.exerciseType = e.target.value; };
+      const rngAngle = document.getElementById('rngAngle');
+      if (rngAngle) rngAngle.oninput = (e) => { state.targetAngle = Number(e.target.value); render(); };
+      const btnToPatient = document.getElementById('btnToPatient');
+      if (btnToPatient) btnToPatient.onclick = () => { state.qrIssued = true; go('1'); };
+
+      // Layar 1
+      const btnPlayNarasi = document.getElementById('btnPlayNarasi');
+      if (btnPlayNarasi) btnPlayNarasi.onclick = () => { state.audioPlaying = !state.audioPlaying; render(); };
+      const chkLocal = document.getElementById('chkLocal');
+      if (chkLocal) chkLocal.onchange = (e) => { state.consentLocal = e.target.checked; render(); };
+      const chkCloud = document.getElementById('chkCloud');
+      if (chkCloud) chkCloud.onchange = (e) => { state.consentCloud = e.target.checked; render(); };
+      const btnToLayar2 = document.getElementById('btnToLayar2');
+      if (btnToLayar2) btnToLayar2.onclick = () => { state.audioPlaying = false; go('2'); };
+
+      // Layar 2
+      const btnSymptomYes = document.getElementById('btnSymptomYes');
+      if (btnSymptomYes) btnSymptomYes.onclick = () => {
+        state.blockReason = 'Pasien melaporkan gejala henti (pusing/nyeri dada/nyeri bahu tajam).';
+        go('5a');
+      };
+      const btnSymptomNo = document.getElementById('btnSymptomNo');
+      if (btnSymptomNo) btnSymptomNo.onclick = () => {
+        state.seatStable = true; state.feetFlat = true; state.companionPresent = true;
+        render();
+      };
+      const chkSeat = document.getElementById('chkSeat');
+      if (chkSeat) chkSeat.onchange = (e) => { state.seatStable = e.target.checked; render(); };
+      const chkFeet = document.getElementById('chkFeet');
+      if (chkFeet) chkFeet.onchange = (e) => { state.feetFlat = e.target.checked; render(); };
+      const chkComp = document.getElementById('chkComp');
+      if (chkComp) chkComp.onchange = (e) => { state.companionPresent = e.target.checked; render(); };
+      const btnToLayar3 = document.getElementById('btnToLayar3');
+      if (btnToLayar3) btnToLayar3.onclick = () => go('3');
+
+      // Layar 3 & 3B
+      const btnSimCalibFail = document.getElementById('btnSimCalibFail');
+      if (btnSimCalibFail) btnSimCalibFail.onclick = () => { state.calibFails = Math.min(2, state.calibFails + 1); render(); };
+      const btnToAudioMode = document.getElementById('btnToAudioMode');
+      if (btnToAudioMode) btnToAudioMode.onclick = () => go('3b');
+      const btnToLayar4 = document.getElementById('btnToLayar4');
+      if (btnToLayar4) btnToLayar4.onclick = () => { state.calibFails = 0; go('4'); };
+      const btnBackToCalib = document.getElementById('btnBackToCalib');
+      if (btnBackToCalib) btnBackToCalib.onclick = () => go('3');
+      const btnAudioToEval = document.getElementById('btnAudioToEval');
+      if (btnAudioToEval) btnAudioToEval.onclick = () => go('5b');
+
+      // Layar 4
+      const btnAddRep = document.getElementById('btnAddRep');
+      if (btnAddRep) btnAddRep.onclick = () => {
+        state.repsDone = Math.min(state.targetReps, state.repsDone + 1);
+        state.currentAngle = Math.min(state.targetAngle, state.currentAngle + 2);
+        state.trunkLeanWarn = false;
+        render();
+      };
+      const btnToggleLean = document.getElementById('btnToggleLean');
+      if (btnToggleLean) btnToggleLean.onclick = () => { state.trunkLeanWarn = !state.trunkLeanWarn; render(); };
+      const btnSimAutoPause = document.getElementById('btnSimAutoPause');
+      if (btnSimAutoPause) btnSimAutoPause.onclick = () => {
+        state.autoPaused = true;
+        state.pauseReason = 'Lengan diam >5 detik atau subjek kedua memasuki bingkai kamera.';
+        render();
+      };
+      const btnResumeSession = document.getElementById('btnResumeSession');
+      if (btnResumeSession) btnResumeSession.onclick = () => { state.autoPaused = false; render(); };
+      const btnEmergencyStop = document.getElementById('btnEmergencyStop');
+      if (btnEmergencyStop) btnEmergencyStop.onclick = () => {
+        state.blockReason = 'Tombol BERHENTI / NYERI ditekan oleh pendamping saat latihan.';
+        state.logs.push({ date: '06 Des', status: 'Dihentikan Nyeri', angle: state.currentAngle + '°', pain: 'Darurat', note: 'Stop oleh pendamping' });
+        go('5a');
+      };
+      const btnFinishSet = document.getElementById('btnFinishSet');
+      if (btnFinishSet) btnFinishSet.onclick = () => go('5b');
+
+      // Layar 5A
+      const btnBackFromBlock = document.getElementById('btnBackFromBlock');
+      if (btnBackFromBlock) btnBackFromBlock.onclick = () => go('2');
+
+      // Layar 5B
+      document.querySelectorAll('.pain-option').forEach(btn => {
+        btn.onclick = () => { state.painBucket = btn.dataset.pain; render(); };
+      });
+      const chkVoiceNote = document.getElementById('chkVoiceNote');
+      if (chkVoiceNote) chkVoiceNote.onchange = (e) => { state.voiceNoteOptIn = e.target.checked; render(); };
+      const btnSaveLog = document.getElementById('btnSaveLog');
+      if (btnSaveLog) btnSaveLog.onclick = () => {
+        const painLabel = state.painBucket === '0-2' ? '1/10 (Nyaman)' : (state.painBucket === '3-5' ? '4/10 (Pegal)' : '7/10 (Stop Sesi)');
+        const statusLabel = state.painBucket === '6-10' ? 'Alert Nyeri ≥6' : 'Selesai Aman';
+        state.trendAngles.push(state.currentAngle);
+        if (state.trendAngles.length > 7) state.trendAngles.shift();
+        state.logs.push({
+          date: '06 Des',
+          status: statusLabel,
+          angle: state.currentAngle + '°',
+          pain: painLabel,
+          note: state.voiceNoteOptIn ? 'Suara Cloud Opsional' : 'Lokal (tanpa suara)'
+        });
+        go('6b');
+      };
+
+      // Layar 6B
+      const btnEditRecipe = document.getElementById('btnEditRecipe');
+      if (btnEditRecipe) btnEditRecipe.onclick = () => go('6a');
+    }
+
+    // Navigasi global & kontrol presenter
+    document.querySelectorAll('.step-pill').forEach(btn => {
+      btn.onclick = () => go(btn.dataset.screen);
+    });
+
+    document.getElementById('btnCleanMode').onclick = (e) => {
+      document.body.classList.toggle('clean-record');
+      e.target.classList.toggle('active');
+    };
+
+    document.getElementById('btnResetDemo').onclick = () => {
+      Object.assign(state, {
+        screen: '6a', subluxation: true, masScore: '1+', requireCompanion: true,
+        targetAngle: 60, audioPlaying: false, consentLocal: false, consentCloud: false,
+        seatStable: false, feetFlat: false, companionPresent: false, calibFails: 0,
+        repsDone: 3, currentAngle: 54, trunkLeanWarn: false, autoPaused: false,
+        painBucket: null, voiceNoteOptIn: false,
+        trendAngles: [45, 48, 50, 52, 54, 56],
+        logs: [
+          { date: '30 Nov', status: 'Auto-Pause / Nyeri', angle: '52°', pain: '6/10 (Stop Sesi)', note: 'Pegal di akhir set' },
+          { date: '02 Des', status: 'Selesai Aman', angle: '54°', pain: '2/10 (Nyaman)', note: 'Lokal (tanpa suara)' },
+          { date: '04 Des', status: 'Selesai Aman', angle: '56°', pain: '1/10 (Nyaman)', note: 'Lokal (tanpa suara)' }
+        ]
+      });
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
